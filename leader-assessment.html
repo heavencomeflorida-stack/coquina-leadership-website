@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Leader Assessment | Coquina Leadership</title>
+<meta name="description" content="Thirty-five statements across all seven layers of the Coquina Team Model, to see how you strengthen your team.">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta property="og:image" content="images/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="index.html">
+      <img src="images/logo-light-small.svg" alt="">
+      <span class="brand-words"><span class="brand-name">Coquina</span><span class="brand-sub">LEADERSHIP</span></span>
+    </a>
+    <div class="nav-links"><a href="index.html">Back to home</a></div>
+  </nav>
+</header>
+
+<div class="a-page">
+<main class="gate" id="step-gate">
+  <section class="gate-intro">
+    <img class="shell" src="images/logo-light.svg" alt="" aria-hidden="true">
+    <div class="kicker">About 12 minutes · Confidential</div>
+    <h1>The Coquina <em>Leader Assessment</em></h1>
+    <p>How you strengthen the stone, seen through your own eyes and then the eyes of your team. Thirty-five statements across all seven layers of the Coquina Team Model. Rate what has actually been true of you over the past six months.</p>
+    <ul class="checks"><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#2F6B4F"></circle><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#F6EFDF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>A score on each layer, from Grounded leaders to Outcomes</span></li><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#2F6B4F"></circle><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#F6EFDF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Your strongest layer, and where to grow next</span></li><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#2F6B4F"></circle><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#F6EFDF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Rate yourself, then invite your team to rate you, so you see where your view and theirs line up</span></li><li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#2F6B4F"></circle><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#F6EFDF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Private. You see only your team’s combined results.</span></li></ul>
+  </section>
+  <section class="gate-form" aria-labelledby="start-heading">
+    <h2 id="start-heading">Before you begin</h2>
+    <div class="field"><label for="a-name">Your name</label><input class="input" id="a-name" type="text" autocomplete="given-name"></div>
+    <div class="field"><label for="a-email">Email</label><input class="input" id="a-email" type="email" autocomplete="email" required></div>
+    <div class="field"><label for="a-org">Organization</label><input class="input" id="a-org" type="text" autocomplete="organization"></div>
+    
+    <button type="button" class="btn btn-teal" id="a-start" disabled>Start the assessment</button>
+    <p class="form-note">We never sell or share your email.</p>
+  </section>
+</main>
+
+<main class="quiz" id="step-quiz" hidden>
+  <div class="quiz-head">
+    <span class="kicker" id="q-kicker"></span>
+    <h1 id="q-title"></h1>
+    <div class="progress"><div id="q-progress" style="width:0"></div></div>
+    <p>Rate yourself honestly. How true is each statement of you today? 1 = Rarely · 3 = Sometimes · 5 = Consistently</p>
+  </div>
+  <div id="q-list" style="display:flex;flex-direction:column;gap:24px"></div>
+  <div class="quiz-nav">
+    <button type="button" class="btn btn-outline" id="q-back">Back</button>
+    <button type="button" class="btn btn-teal" id="q-next">Next layer</button>
+    <button type="button" class="btn btn-teal" id="q-finish" hidden>Last step</button>
+  </div>
+</main>
+
+<main class="quiz" id="step-words" hidden>
+  <div class="quiz-head"><span class="kicker">Last step · Optional</span><h1>In your <em>own words</em></h1></div>
+  <div id="w-list" style="display:flex;flex-direction:column;gap:24px"></div>
+  <div class="quiz-nav"><button type="button" class="btn btn-outline" id="w-back">Back</button><button type="button" class="btn btn-teal" id="w-done">See my results</button></div>
+</main>
+
+<main class="results" id="step-results" hidden>
+  <div class="results-head">
+    <span class="kicker">Your results</span>
+    <h1><span id="r-greeting"></span> Here’s how you see your own <em>leadership.</em></h1>
+    <p>Your answers stay on this page. Save or print them to keep a copy. <button type="button" class="btn-link print-hide" id="r-print">Print or save as PDF</button></p>
+  </div>
+  <div class="results-body">
+    <section class="scores" aria-label="Scores by layer" id="r-list"></section>
+    <div class="side">
+      <div class="callout good">
+        <span class="tag">Strongest layer</span>
+        <span class="big" id="r-strong"></span>
+        <span class="txt">A strength the team can lean on. Name it out loud.</span>
+        <span class="fine">20–25 Solid stone · 15–19 Holding · 14 and under A crack in the foundation</span>
+      </div>
+      <div class="callout grow">
+        <span class="tag">Grow here next</span>
+        <span class="big" id="r-grow"></span>
+        <span class="txt">Every layer stands on the one beneath it. If two layers tie for lowest, begin with the one nearer the bedrock.</span>
+      </div>
+      <div class="next-box">
+        <span>This is your view. The real picture comes when your team rates you too.</span>
+        <a class="btn btn-gold" href="index.html#connect">Get your team’s view with Steve and Dan</a>
+        <a class="btn btn-outline-light" href="index.html#connect">Book a conversation with Steve and Dan</a>
+      </div>
+      <button type="button" class="btn-link" id="r-retake" style="align-self:flex-start">Retake the assessment</button>
+    </div>
+  </div>
+</main>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><img src="images/logo-light-small.svg" alt=""><span>Stronger Together. Built to Last.</span></div>
+    <div class="footer-links"><a href="mailto:info@coquinaleadership.com">info@coquinaleadership.com</a><span>© <span data-year>2026</span> Coquina Leadership · St. Augustine, Florida</span></div>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/site.js"></script>
+<script>window.ASSESSMENT = {
+ "title": "Leader Assessment",
+ "layers": [
+  {
+   "name": "Grounded leaders",
+   "tagline": "The bedrock",
+   "qs": [
+    "Leads from security, without needing the spotlight or the last word.",
+    "Gives the team the credit for its achievements.",
+    "Doesn’t compete with peers for position or recognition.",
+    "Puts people ahead of outcomes, trusting that results will follow.",
+    "Builds confidence in others through high belief and encouragement."
+   ]
+  },
+  {
+   "name": "Trust",
+   "tagline": "Where it starts",
+   "qs": [
+    "Admits mistakes and weaknesses openly.",
+    "Asks for help when they need it.",
+    "Assumes the best about others’ intentions.",
+    "Takes a genuine interest in people beyond their role.",
+    "Is the same person in private as in public."
+   ]
+  },
+  {
+   "name": "Healthy conflict",
+   "tagline": "The pressure that bonds",
+   "qs": [
+    "Shares their real view, even when it is unpopular.",
+    "Raises disagreement in the room, not afterward.",
+    "Challenges ideas without attacking people.",
+    "Genuinely welcomes others disagreeing with them.",
+    "Addresses tension early rather than avoiding it."
+   ]
+  },
+  {
+   "name": "Vision",
+   "tagline": "The shape of the stone",
+   "qs": [
+    "Can clearly explain where the organization is going.",
+    "Keeps their own team focused on the shared priorities.",
+    "Makes decisions that line up with the vision.",
+    "Helps others see how their work connects to the bigger picture.",
+    "Fully backs team decisions, even ones they argued against."
+   ]
+  },
+  {
+   "name": "Collaboration",
+   "tagline": "Many shells, one stone",
+   "qs": [
+    "Shares information freely with other areas.",
+    "Puts the team’s goals ahead of their own area’s.",
+    "Invites input from other areas before deciding.",
+    "Offers time and talent to help peers succeed.",
+    "Builds bridges across departments."
+   ]
+  },
+  {
+   "name": "Accountability",
+   "tagline": "Raising the bar",
+   "qs": [
+    "Respectfully calls out peers when standards slip.",
+    "Follows through on commitments.",
+    "Holds their own team to a high standard.",
+    "Receives feedback with ownership, not excuses.",
+    "Addresses underperformance with care rather than tolerating it."
+   ]
+  },
+  {
+   "name": "Outcomes",
+   "tagline": "Getting it done",
+   "qs": [
+    "Measures success by team results, not personal wins.",
+    "Delivers on goals on time and to a high standard.",
+    "Keeps attention on the few things that matter most.",
+    "Learns from setbacks and adjusts quickly.",
+    "Celebrates other people’s wins."
+   ]
+  }
+ ],
+ "prompts": [
+  "My greatest strength on the team is…",
+  "The one change that would most grow my impact is…",
+  "Under pressure, I tend to…",
+  "People feel more confident around me when…",
+  "The feedback I most expect my team to give me is…"
+ ]
+};</script>
+<script src="js/assessment.js"></script>
+</body>
+</html>
