@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Leader Assessment with your team | Coquina Leadership</title>
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="lt">
+<header class="site-header">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="index.html">
+      <img src="images/logo-light-small.svg" alt="">
+      <span class="brand-words"><span class="brand-name">Coquina</span><span class="brand-sub">LEADERSHIP</span></span>
+    </a>
+    <ol class="lt-steps" aria-label="Progress">
+      <li data-step="1">Choose</li><li data-step="2">Your team</li><li data-step="3">Assess</li><li data-step="4">Results</li>
+    </ol>
+  </nav>
+</header>
+
+<div class="a-page">
+
+<!-- 1 · Welcome / choose -->
+<main class="lt-wrap" id="s-welcome" hidden>
+  <div class="lt-hero">
+    <span class="kicker">Leader Assessment</span>
+    <h1>How do you strengthen <em>the stone?</em></h1>
+    <p>Forty statements across the seven layers of the Coquina Model, starting with the bedrock: you. Rate what you have actually seen over the past six months.</p>
+  </div>
+  <h2 class="lt-h2">How would you like to take it?</h2>
+  <div class="lt-choices">
+    <a class="lt-choice" href="leader-assessment.html">
+      <strong>Just for me</strong>
+      <span>A private self-reflection. Rate yourself on all seven layers and see your results straight away.</span>
+      <small>About 10 minutes · No setup · Results go to you only</small>
+    </a>
+    <button type="button" class="lt-choice" id="pick-team" aria-pressed="true">
+      <strong>With my team <em class="tag">Coquina clients</em></strong>
+      <span>Rate yourself and each person on your leadership team. Everyone gets their own report: how they see themselves beside how their peers see them.</span>
+      <small>About 15–20 minutes · Set up once by the team leader</small>
+    </button>
+  </div>
+  <div class="lt-data">
+    <h3>Your results &amp; your data</h3>
+    <ul>
+      <li>Each person’s report is sent to them, by email.</li>
+      <li>Peer ratings are only ever shown <strong>combined</strong>, and only once at least 3 peers have answered. No one sees who said what.</li>
+      <li>Answers are stored privately by Coquina Leadership, are never sold, and are never shared beyond us.</li>
+    </ul>
+    <label class="optin"><input type="checkbox" id="w-share" checked><span>Share a copy of my results with <strong>Coquina Leadership</strong> so they can support my coaching. <em>Optional</em></span></label>
+    <label class="optin"><input type="checkbox" id="w-agree"><span>I understand and agree to how answers are used, as described above.</span></label>
+    <div class="field lt-code"><label for="w-code">Client code <span class="optional">(from Steve or Dan)</span></label><input class="input" id="w-code" type="text" autocomplete="off"></div>
+    <p class="form-error" id="w-err" role="alert" hidden></p>
+    <div class="lt-actions"><button type="button" class="btn btn-teal" id="w-begin" disabled>Set up my team →</button></div>
+    <p class="form-note">Got a link from your team leader? Open it from your email to start.</p>
+  </div>
+</main>
+
+<!-- 2 · Team setup -->
+<main class="lt-wrap" id="s-setup" hidden>
+  <div class="lt-hero"><span class="kicker">Step 2</span><h1>Set up <em>your team</em></h1>
+    <p>Do this once. Everyone gets their own private link by email and rates themselves and every teammate.</p></div>
+  <div class="lt-setup">
+    <div class="lt-panel">
+      <div class="field"><label for="t-org">Organization</label><input class="input" id="t-org" type="text" autocomplete="organization"></div>
+      <div class="lt-count"><span>How many people are on your leadership team, including you?</span>
+        <div class="stepper"><button type="button" id="t-minus" aria-label="One fewer">−</button><output id="t-n">6</output><button type="button" id="t-plus" aria-label="One more">+</button></div></div>
+      <div class="lt-rows" id="t-rows"></div>
+      <p class="form-error" id="t-err" role="alert" hidden></p>
+      <div class="lt-actions"><button type="button" class="btn btn-outline" id="t-back">← Back</button><button type="button" class="btn btn-teal" id="t-send">Send invitations →</button></div>
+    </div>
+    <aside class="lt-side">
+      <h3>How it works</h3>
+      <ol><li>Everyone gets a private link by email.</li><li>Each person rates themselves and every teammate, one statement at a time.</li><li>Column order is shuffled for each person, so no one is always rated first or last.</li><li>Each person gets their own report once at least 3 peers have answered.</li></ol>
+      <h3>Where results go</h3>
+      <dl><dt>Each person</dt><dd>Their own report, sent to their own email.</dd><dt>Coquina</dt><dd>A confidential copy, only for those who opted in.</dd><dt>Anyone else</dt><dd>Nothing. Individual answers are never shown.</dd></dl>
+    </aside>
+  </div>
+</main>
+
+<!-- Invited person: intro -->
+<main class="lt-wrap" id="s-intro" hidden>
+  <div class="lt-hero"><span class="kicker" id="i-kicker">Leader Assessment</span><h1>Welcome, <em id="i-name">friend</em></h1>
+    <p id="i-text"></p></div>
+  <div class="lt-data">
+    <h3>Before you begin</h3>
+    <ul>
+      <li>Set aside 15–20 minutes. Your answers save as you go on this device.</li>
+      <li>Rate what you have actually seen over the past six months. Everyone can score a 5; score each person against the statement, not against each other.</li>
+      <li>Choose ✕ if you haven’t seen it. Peer ratings are only shown combined, and only once at least 3 peers have answered.</li>
+    </ul>
+    <label class="optin"><input type="checkbox" id="i-share" checked><span>Share a copy of my results with <strong>Coquina Leadership</strong> so they can support my coaching. <em>Optional</em></span></label>
+    <label class="optin" id="i-agree-row"><input type="checkbox" id="i-agree"><span>I understand and agree to how answers are used, as described above.</span></label>
+    <div class="lt-actions"><button type="button" class="btn btn-teal" id="i-start" disabled>Start →</button></div>
+  </div>
+</main>
+
+<!-- 3 · Rating -->
+<main class="lt-rate" id="s-rate" hidden>
+  <aside class="lt-layers" aria-label="The seven layers">
+    <span class="kicker">The seven layers</span>
+    <ol id="r-layers"></ol>
+    <p class="saved">✓ Saved automatically</p>
+    <p class="with" id="r-with"></p>
+  </aside>
+  <section class="lt-board">
+    <div class="lt-board-head">
+      <span class="kicker" id="r-kicker"></span>
+      <h1 id="r-title"></h1>
+      <p>Score each person from 1 (rarely) to 5 (consistently) <strong>against the statement, not against each other</strong>. Everyone can score a 5. Choose ✕ if you haven’t seen it. Columns are shuffled for each person.</p>
+    </div>
+    <div class="scroll" id="r-grid"></div>
+    <div id="r-phone"></div>
+    <div class="lt-actions spread">
+      <button type="button" class="btn btn-outline" id="r-back">← Back</button>
+      <button type="button" class="btn btn-teal" id="r-next">Next →</button>
+    </div>
+    <p class="form-error" id="r-err" role="alert" hidden></p>
+  </section>
+  <div class="pop" id="pop" hidden role="dialog" aria-label="Choose a score"></div>
+</main>
+
+<!-- 4 · Done -->
+<main class="lt-wrap" id="s-done" hidden>
+  <div class="lt-hero"><span class="kicker">Thank you</span><h1>Your answers are <em>in.</em></h1>
+    <p id="d-text"></p></div>
+  <div class="results-body">
+    <section class="scores" aria-label="How you rated yourself" id="d-list"></section>
+    <div class="side">
+      <div class="callout grow"><span class="tag">What happens next</span><span class="txt" id="d-next"></span></div>
+      <div class="next-box"><span>Want to talk it through?</span><a class="btn btn-gold" href="index.html#connect">Start a conversation with Steve and Dan</a></div>
+    </div>
+  </div>
+</main>
+
+<main class="lt-wrap" id="s-msg" hidden><div class="lt-hero"><span class="kicker">Leader Assessment</span><h1 id="m-title">One moment…</h1><p id="m-text"></p></div></main>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><img src="images/logo-light-small.svg" alt=""><span>Stronger Together. Built to Last.</span></div>
+    <div class="footer-links"><a href="mailto:info@coquinaleadership.com">info@coquinaleadership.com</a><span>© <span data-year>2026</span> Coquina Leadership · St. Augustine, Florida</span></div>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/site.js"></script>
+<script src="js/leader-team.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
