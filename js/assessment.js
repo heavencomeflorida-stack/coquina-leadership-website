@@ -2,7 +2,9 @@
 // Each page defines window.ASSESSMENT before loading this file.
 (function () {
   var A = window.ASSESSMENT;
-  var TOTAL = A.layers.length * 5;
+  var OFFS = []; var TOTAL = 0;
+  A.layers.forEach(function (l) { OFFS.push(TOTAL); TOTAL += l.qs.length; });
+  var AVG = A.scoring === "average";
   var state = { step: "gate", page: 0, role: A.roles ? A.roles[0].key : null, answers: {}, words: {} };
   var $ = function (id) { return document.getElementById(id); };
 
@@ -39,7 +41,7 @@
     $("q-progress").style.width = Math.round(answered() / TOTAL * 100) + "%";
     var list = $("q-list"); list.innerHTML = "";
     layer.qs.forEach(function (text, i) {
-      var n = p * 5 + i + 1;
+      var n = OFFS[p] + i + 1;
       var fs = document.createElement("fieldset"); fs.className = "q";
       var lg = document.createElement("legend");
       lg.innerHTML = '<span class="n"></span><span class="s"></span>';
@@ -60,7 +62,7 @@
       fs.appendChild(sc);
       list.appendChild(fs);
     });
-    var pageDone = layer.qs.every(function (_, i) { return state.answers[p * 5 + i + 1]; });
+    var pageDone = layer.qs.every(function (_, i) { return state.answers[OFFS[p] + i + 1]; });
     var last = p === A.layers.length - 1;
     $("q-back").disabled = p === 0;
     $("q-next").hidden = last;
@@ -88,29 +90,32 @@
   if ($("w-done")) $("w-done").addEventListener("click", function () { show("results"); });
 
   // ---------- Results ----------
-  function band(v) { return v >= 20 ? "Solid stone" : v >= 15 ? "Holding" : "A crack in the foundation"; }
+  // Bands work on the layer average (1–5): 4.0+ Solid stone, 3.0–3.9 Holding, below 3.0 a crack.
+  // For a 5-statement layer that is the same as totals of 20–25, 15–19 and 14 or under.
+  function band(avg) { return avg >= 4 ? "Solid stone" : avg >= 3 ? "Holding" : "A crack in the foundation"; }
+  function label(r) { return AVG ? r.avg.toFixed(1) + " / 5" : r.sum + " / " + (r.n * 5); }
   function renderResults() {
     var scores = A.layers.map(function (l, li) {
-      var sum = 0; for (var i = 1; i <= 5; i++) sum += state.answers[li * 5 + i] || 0;
-      return { name: l.name, sum: sum };
+      var sum = 0; for (var i = 1; i <= l.qs.length; i++) sum += state.answers[OFFS[li] + i] || 0;
+      return { name: l.name, sum: sum, n: l.qs.length, avg: Math.round(sum / l.qs.length * 10) / 10 };
     });
     var first = nameEl.value.trim();
     $("r-greeting").textContent = first ? "Thanks, " + first + "." : "Thank you.";
     var list = $("r-list"); list.innerHTML = "";
     scores.slice().reverse().forEach(function (r) {
-      var color = r.sum >= 20 ? "#2F6B4F" : r.sum >= 15 ? "#0E4A52" : "#C9925A";
+      var color = r.avg >= 4 ? "#2F6B4F" : r.avg >= 3 ? "#0E4A52" : "#C9925A";
       var row = document.createElement("div"); row.className = "score-row";
       row.innerHTML = '<div class="score-top"><span class="layer"></span><span class="val"><strong></strong> · <span class="b"></span></span></div><div class="bar"><div></div></div>';
       row.querySelector(".layer").textContent = r.name;
-      row.querySelector("strong").textContent = r.sum + " / 25";
-      row.querySelector(".b").textContent = band(r.sum);
-      var fill = row.querySelector(".bar > div"); fill.style.width = (r.sum * 4) + "%"; fill.style.background = color;
+      row.querySelector("strong").textContent = label(r);
+      row.querySelector(".b").textContent = band(r.avg);
+      var fill = row.querySelector(".bar > div"); fill.style.width = (r.avg * 20) + "%"; fill.style.background = color;
       list.appendChild(row);
     });
     var strongest = scores[0], growth = scores[0];
-    scores.forEach(function (r) { if (r.sum > strongest.sum) strongest = r; if (r.sum < growth.sum) growth = r; });
-    $("r-strong").textContent = strongest.name + " · " + strongest.sum + " / 25";
-    $("r-grow").textContent = growth.name + " · " + growth.sum + " / 25";
+    scores.forEach(function (r) { if (r.avg > strongest.avg) strongest = r; if (r.avg < growth.avg) growth = r; });
+    $("r-strong").textContent = strongest.name + " · " + label(strongest);
+    $("r-grow").textContent = growth.name + " · " + label(growth);
 
     // Send a copy of the results to Coquina (only once a form service is set up).
     var fields = {
@@ -119,7 +124,7 @@
       Organization: orgEl.value.trim() || "(not given)"
     };
     if (A.roles) fields.Role = (A.roles.filter(function (r) { return r.key === state.role; })[0] || {}).label || "";
-    scores.forEach(function (r) { fields[r.name] = r.sum + " / 25 (" + band(r.sum) + ")"; });
+    scores.forEach(function (r) { fields[r.name] = label(r) + " (" + band(r.avg) + ")"; });
     Object.keys(state.words).forEach(function (q) { if (state.words[q].trim()) fields[q] = state.words[q].trim(); });
     if (!state.sent) {
       state.sent = true;

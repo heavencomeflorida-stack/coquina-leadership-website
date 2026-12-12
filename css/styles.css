@@ -114,6 +114,10 @@ textarea.input { resize: vertical; min-height: 120px; }
 .model-inner { max-width: 1120px; margin: 0 auto; padding: 104px 32px; display: flex; flex-wrap: wrap; gap: 56px 72px; align-items: center; }
 .model-copy { flex: 1 1 480px; display: flex; flex-direction: column; gap: 20px; }
 .model-copy .eyebrow { color: var(--shell-gold); }
+.model-eyebrow { font-size: 15px; letter-spacing: 0.2em; }
+.btn-download { box-shadow: none; display: inline-flex; align-items: center; gap: 10px; }
+.btn-download::before { content: ""; width: 16px; height: 16px; flex: none; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1v9m0 0L4.5 6.5M8 10l3.5-3.5M2 13.5h12' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1v9m0 0L4.5 6.5M8 10l3.5-3.5M2 13.5h12' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat; }
+.download-note { font-family: var(--sans) !important; font-size: 14px !important; line-height: 21px !important; color: #C9D6D3 !important; }
 .model-copy h2 { margin: 0; font-family: var(--serif); font-size: 44px; line-height: 52px; font-weight: 500; color: var(--cream); }
 .model-copy h2 em { color: var(--shell-gold); }
 .model-copy p { margin: 0; font-family: var(--serif); font-size: 19px; line-height: 30px; color: var(--cream); }
