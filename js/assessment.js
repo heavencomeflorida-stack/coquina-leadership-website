@@ -114,6 +114,7 @@
     });
     var strongest = scores[0], growth = scores[0];
     scores.forEach(function (r) { if (r.avg > strongest.avg) strongest = r; if (r.avg < growth.avg) growth = r; });
+    renderGuide(scores);
     $("r-strong").textContent = strongest.name + " · " + label(strongest);
     $("r-grow").textContent = growth.name + " · " + label(growth);
 
@@ -132,6 +133,32 @@
       coquinaSend(A.title + " results: " + (first || emailEl.value.trim()), fields, A.title).catch(function () {});
     }
   }
+  // "When to bring in a guide": flags the signs the person's own scores show.
+  function renderGuide(scores) {
+    var box = $("r-guide"); if (!box || !A.guide) return;
+    var G = A.guide, flagged = 0;
+    var named = G.items.filter(function (x) { return x.layer; }).map(function (x) { return x.layer; });
+    var html = G.items.map(function (it) {
+      var hit = false;
+      if (it.below !== undefined) {
+        hit = it.layer
+          ? scores.some(function (r) { return r.name === it.layer && r.avg < it.below; })
+          : scores.some(function (r) { return r.avg < it.below && named.indexOf(r.name) < 0; });
+      }
+      if (hit) flagged++;
+      return '<li class="' + (hit ? "hit" : "") + '"><span class="g-txt"></span>' + (hit ? '<span class="g-flag">Your scores show this</span>' : "") + "</li>";
+    }).join("");
+    box.innerHTML = '<div class="g-head"><h2 id="g-title"></h2><p class="g-intro"></p></div><ul class="g-list">' + html +
+      '</ul><div class="g-foot"><p class="g-close"></p><a class="btn btn-teal" href="index.html#connect">Start a conversation</a></div>';
+    box.querySelector("#g-title").textContent = G.title;
+    box.querySelector(".g-intro").textContent = flagged
+      ? G.intro + " Your scores already show " + (flagged === 1 ? "one of them." : flagged + " of them.")
+      : G.intro;
+    box.querySelectorAll(".g-txt").forEach(function (el, i) { el.textContent = G.items[i].t; });
+    box.querySelector(".g-close").textContent = G.close;
+    box.hidden = false;
+  }
+
   $("r-retake").addEventListener("click", function () { state.answers = {}; state.words = {}; state.sent = false; state.page = 0; show("quiz"); });
   if ($("r-print")) $("r-print").addEventListener("click", function () { window.print(); });
   var copyBtn = $("r-copy");

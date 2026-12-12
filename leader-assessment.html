@@ -94,6 +94,7 @@
       <button type="button" class="btn-link" id="r-retake" style="align-self:flex-start">Retake the assessment</button>
     </div>
   </div>
+  <section class="guide-box" id="r-guide" hidden aria-labelledby="g-title"></section>
 </main>
 </div>
 
@@ -199,7 +200,36 @@
   "People feel most confident around me when…",
   "If my team rated me, the feedback I’d most expect them to give me is…"
  ],
- "scoring": "average"
+ "scoring": "average",
+ "guide": {
+  "title": "When to bring in a guide",
+  "intro": "Many leaders grow well on their own. Consider a coach when any of these are true.",
+  "items": [
+   {
+    "t": "Your Grounded Leaders score is below 3.0. Everything you build stands on it.",
+    "layer": "Grounded Leaders",
+    "below": 3
+   },
+   {
+    "t": "Any layer is below 3.0, a crack in the foundation.",
+    "any": true,
+    "below": 3
+   },
+   {
+    "t": "You’re not sure how your team would rate you, or you suspect it would differ from your own view."
+   },
+   {
+    "t": "Honest feedback is hard to get, or hard to hear, where you lead."
+   },
+   {
+    "t": "You’re leading through a big change, a season of growth or a hard decision."
+   },
+   {
+    "t": "You’ve worked on this area before and it hasn’t stuck."
+   }
+  ],
+  "close": "That is exactly what we do. We walk alongside leaders as they grow, and with our team version your peers’ combined view sits beside your own."
+ }
 };</script>
 <script src="js/assessment.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>

@@ -90,6 +90,7 @@
       <button type="button" class="btn-link" id="r-retake" style="align-self:flex-start">Retake the assessment</button>
     </div>
   </div>
+  <section class="guide-box" id="r-guide" hidden aria-labelledby="g-title"></section>
 </main>
 </div>
 
@@ -181,7 +182,39 @@
    "key": "member",
    "label": "I’m on this team"
   }
- ]
+ ],
+ "guide": {
+  "title": "When to bring in a guide",
+  "intro": "Many teams can run this well on their own. Consider outside help when any of these are true.",
+  "items": [
+   {
+    "t": "Trust scores 14 or under. Every other layer stands on it.",
+    "layer": "Trust",
+    "below": 3
+   },
+   {
+    "t": "Any layer shows a crack in the bedrock (14 or under).",
+    "any": true,
+    "below": 3
+   },
+   {
+    "t": "The leader’s view differs from the team’s by 4 or more on a layer."
+   },
+   {
+    "t": "People fear honest answers could cost them."
+   },
+   {
+    "t": "Conflict on the team has already turned personal."
+   },
+   {
+    "t": "The leader wants to take part, not facilitate."
+   },
+   {
+    "t": "Momentum fades after the debrief."
+   }
+  ],
+  "close": "That is exactly what we do. We gather everyone’s answers, prepare your Team Report and lead the conversation, so the leader can take part like everyone else."
+ }
 };</script>
 <script src="js/assessment.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>

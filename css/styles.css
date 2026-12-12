@@ -367,3 +367,16 @@ table.grid .qn { display: inline-block; width: 26px; font-size: 12px; font-weigh
 .callout.team-callout { background: #FFFFFF; border: 2px solid var(--sun-gold); }
 .callout.team-callout .tag { color: var(--copper-text); }
 .download-note a { color: var(--sun-gold); font-weight: 600; }
+
+/* When to bring in a guide */
+.guide-box { background: var(--teal); color: var(--cream); border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 18px; }
+.guide-box h2 { margin: 0; font-family: var(--serif); font-size: 30px; line-height: 36px; font-weight: 500; color: var(--cream); }
+.guide-box .g-intro { margin: 6px 0 0; font-size: 16px; color: #C9D6D3; }
+.g-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
+.g-list li { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 10px; background: rgba(246,239,223,0.07); border: 1px solid rgba(162,181,173,0.3); font-size: 15px; line-height: 22px; }
+.g-list li.hit { background: rgba(212,174,106,0.16); border-color: var(--sun-gold); }
+.g-flag { align-self: flex-start; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--harbor); background: var(--sun-gold); padding: 3px 9px; border-radius: 99px; }
+.g-foot { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; border-top: 1px solid rgba(162,181,173,0.3); padding-top: 18px; }
+.g-close { margin: 0; flex: 1 1 380px; font-family: var(--serif); font-size: 18px; line-height: 28px; color: var(--shell-gold); }
+.guide-box .btn-teal { background: var(--sun-gold); color: var(--harbor); }
+@media (max-width: 760px) { .guide-box { padding: 24px 20px; } .guide-box h2 { font-size: 26px; } }
