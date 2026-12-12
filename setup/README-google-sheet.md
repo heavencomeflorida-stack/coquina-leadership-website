@@ -10,9 +10,7 @@ Assessment), and an email alert goes to info@coquinaleadership.com.
 3. Click **Extensions → Apps Script**.
 4. Delete everything in the code box. Open `setup/google-sheet-script.gs` from this
    repository, copy all of it, and paste it in.
-5. Near the top, change `CLIENT_CODE = 'CHANGE-ME'` to a phrase only Coquina clients get (for example
-   `'Bedrock2027'`). Team leaders must enter it to set up the "With my team" Leader Assessment.
-   (Optional) Change `NOTIFY_EMAIL` if alerts should go somewhere else.
+5. (Optional) Change `NOTIFY_EMAIL` near the top if alerts should go somewhere else.
 6. Click the **Save** icon.
 7. Click **Deploy → New deployment**. Click the gear next to "Select type" and choose **Web app**.
    - Description: `Coquina website`
@@ -35,13 +33,18 @@ check its tab.
 
 ## Leader Assessment "With my team" (Coquina clients only)
 - Private page: `https://www.coquinaleadership.com/leader-team` (not linked from the public site,
-  hidden from search engines). Send it to a client's team leader along with the client code.
+  hidden from search engines).
+- **One code per client.** Reload the spreadsheet once after setup and a **Coquina** menu appears.
+  Click **Coquina → New client code**, type the client's name, and copy the code it shows
+  (like `COQ-7H3K-9PQ2`). Send the team leader the link and their code.
+- Each code sets up **1 team** and works for **14 days**. It's tracked on the **Client Codes** tab:
+  raise "Teams allowed" for a client with several teams, change "Expires", or set "Active" to
+  **No** to switch a code off. A used-up code is useless if it's passed around.
 - The leader sets up the team; everyone gets a private link by email. Each person rates
   themselves and every teammate. Once a person has rated themselves and 3+ peers have
   finished, they get their report by email; an updated one goes out when the whole team is done.
 - Coquina gets a confidential copy (bcc to NOTIFY_EMAIL) only for people who opted in.
 - Raw data: the **Teams**, **Members** and **Ratings** tabs of this sheet. Keep the sheet private.
-- To stop old codes working, change `CLIENT_CODE` and deploy a new version (below).
 
 ## If you edit the script later
 Apps Script → **Deploy → Manage deployments** → pencil → Version: **New version** → Deploy.

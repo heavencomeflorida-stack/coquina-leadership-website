@@ -5,7 +5,7 @@
  *    Assessment (when the person ticks "share with Coquina") becomes a row on its
  *    own tab (Contact, Team Assessment, Leader Assessment), with an email alert.
  *
- * 2. Leader Assessment "With my team" (for Coquina clients; needs CLIENT_CODE):
+ * 2. Leader Assessment "With my team" (Coquina clients only; one code per client):
  *    - a team leader sets up the team; everyone gets a private link by email;
  *    - each person rates themselves and every teammate on the 40 statements;
  *    - once a person has rated themselves and at least 3 peers have finished,
@@ -35,11 +35,12 @@ const TOTAL = 40;
 const MIN_PEERS = 3;          // peers needed before anyone sees a peer view
 const MIN_TEAM = 4, MAX_TEAM = 15;
 
-// Client access code. The team version is for Coquina clients only: a team leader
-// must enter this code to set up a team. Change it to your own phrase, and change
-// it again whenever you want to stop old codes working. Invited teammates don't
-// need it; they use the private link in their email.
-const CLIENT_CODE = 'CHANGE-ME';
+// Client codes. The team version is for Coquina clients only. Each client gets
+// their own code from the "Client Codes" tab (use the Coquina → New client code
+// menu). A code sets up a limited number of teams (1 by default), can expire, and
+// can be switched off by changing "Active" to No. Invited teammates don't need a
+// code; they use the private link in their email.
+const CODE_DAYS = 14;   // how long a new code works
 
 // ───────────────────────── web entry points ─────────────────────────
 
@@ -110,7 +111,7 @@ function saveLead_(data) {
 
 // ───────────────────────── 2. team assessment ─────────────────────────
 
-const TEAM_HEAD = ['Team ID', 'Created', 'Organization', 'Leader', 'Leader email', 'People'];
+const TEAM_HEAD = ['Team ID', 'Created', 'Organization', 'Leader', 'Leader email', 'People', 'Client code'];
 const MEMBER_HEAD = ['Team ID', 'Member ID', 'Name', 'Email', 'Token', 'Is leader',
   'Agreed', 'Shares with Coquina', 'Submitted', 'Report sent', 'Peers in report'];
 const RATING_HEAD = (function () {
@@ -134,16 +135,17 @@ function createTeam_(d) {
     if (seen[people[i].email]) return { ok: false, error: 'Each person needs their own email address.' };
     seen[people[i].email] = true;
   }
-  if (!CLIENT_CODE || CLIENT_CODE === 'CHANGE-ME' ||
-      String(d.code || '').trim().toLowerCase() !== CLIENT_CODE.toLowerCase()) {
-    return { ok: false, error: 'That client code isn\'t right. The team version is for Coquina clients; contact us at info@coquinaleadership.com.' };
+  const code = findCode_(d.code);
+  if (!code) {
+    return { ok: false, error: 'That client code isn\'t valid, has expired or has already been used. The team version is for Coquina clients; contact us at info@coquinaleadership.com.' };
   }
   if (!d.agreed) return { ok: false, error: 'Please agree to how answers are used before starting.' };
 
   const teamId = 'T' + Utilities.getUuid().replace(/-/g, '').slice(0, 10).toUpperCase();
   const org = clean_(d.organization).slice(0, 120);
   const leader = people[0];
-  sheet_('Teams', TEAM_HEAD).appendRow([teamId, new Date(), org, leader.name, leader.email, people.length]);
+  code.sheet.getRange(code.row, 4).setValue((Number(code.used) || 0) + 1);
+  sheet_('Teams', TEAM_HEAD).appendRow([teamId, new Date(), org, leader.name, leader.email, people.length, code.code]);
 
   const members = sheet_('Members', MEMBER_HEAD);
   const tokens = people.map(function (p, i) {
@@ -292,6 +294,68 @@ function buildReport_(m, self, peers, teammates) {
     '<p><b>Your growth edge:</b> ' + grow.name + ' (' + f(grow.peers) + '). Every layer stands on the one beneath it, so small changes here lift everything above.</p>' +
     '<p><b>Biggest gap between your view and theirs:</b> ' + gap.name + ' (you ' + f(gap.self) + ', peers ' + f(gap.peers) + '). That gap is where real growth often begins.</p>' +
     '<p>Want to talk through what you\'ve discovered? Reply to this email or start a conversation at coquinaleadership.com.</p>');
+}
+
+// ───────────────────────── client codes ─────────────────────────
+
+const CODE_HEAD = ['Code', 'Client', 'Teams allowed', 'Teams used', 'Expires', 'Active', 'Created', 'Notes'];
+
+// Adds a "Coquina" menu to the spreadsheet.
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Coquina')
+    .addItem('New client code', 'newClientCode')
+    .addToUi();
+}
+
+// Coquina → New client code: asks for the client's name, makes a unique code that
+// sets up one team and works for CODE_DAYS days, and shows it to copy.
+function newClientCode() {
+  const ui = SpreadsheetApp.getUi();
+  const res = ui.prompt('New client code', 'Client or organization name:', ui.ButtonSet.OK_CANCEL);
+  if (res.getSelectedButton() !== ui.Button.OK) return;
+  const client = clean_(res.getResponseText()).trim();
+  if (!client) return ui.alert('Please enter the client\'s name.');
+  const code = makeCode_();
+  const expires = new Date(Date.now() + CODE_DAYS * 24 * 3600 * 1000);
+  sheet_('Client Codes', CODE_HEAD).appendRow([code, client, 1, 0, expires, 'Yes', new Date(), '']);
+  ui.alert('Client code for ' + client,
+    code + '\n\nSets up 1 team and works until ' + expires.toDateString() + '.\n' +
+    'Send it to the team leader with the link:\n' + TEAM_PAGE +
+    '\n\nTo allow more teams or switch it off, edit its row on the Client Codes tab.', ui.ButtonSet.OK);
+}
+
+function makeCode_() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';   // no 0/O or 1/I mix-ups
+  const existing = sheet_('Client Codes', CODE_HEAD).getDataRange().getValues().map(function (r) { return normCode_(r[0]); });
+  let code;
+  do {
+    let s = '';
+    const bytes = Utilities.getUuid().replace(/-/g, '');
+    for (let i = 0; i < 8; i++) s += chars[parseInt(bytes.substr(i * 2, 2), 16) % chars.length];
+    code = 'COQ-' + s.slice(0, 4) + '-' + s.slice(4);
+  } while (existing.indexOf(normCode_(code)) >= 0);
+  return code;
+}
+
+function normCode_(c) { return String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+
+// A code is good if it's on the Client Codes tab, Active is Yes, it hasn't expired
+// and it hasn't set up its allowed number of teams yet.
+function findCode_(input) {
+  const want = normCode_(input);
+  if (want.length < 6) return null;
+  const sh = sheet_('Client Codes', CODE_HEAD);
+  const rows = sh.getDataRange().getValues();
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i];
+    if (normCode_(r[0]) !== want) continue;
+    const active = String(r[5]).trim().toLowerCase() === 'yes';
+    const allowed = Number(r[2]) || 1, used = Number(r[3]) || 0;
+    const exp = r[4] instanceof Date ? r[4] : (r[4] ? new Date(r[4]) : null);
+    if (!active || used >= allowed || (exp && !isNaN(exp) && exp < new Date())) return null;
+    return { sheet: sh, row: i + 1, code: String(r[0]), used: used };
+  }
+  return null;
 }
 
 // ───────────────────────── helpers ─────────────────────────
