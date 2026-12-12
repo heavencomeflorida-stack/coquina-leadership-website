@@ -212,13 +212,12 @@
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (!ready()) return;
-    if (form._gotcha.value) return; // spam bot
     var fields = { Name: name.value.trim(), Email: email.value.trim(), Organization: org.value.trim(), Message: msg.value.trim() || "(none)" };
     var subject = "Website inquiry from " + fields.Name;
     err.hidden = true;
     send.disabled = true;
     send.textContent = "Sending…";
-    coquinaSend(subject, fields).then(function (how) {
+    coquinaSend(subject, fields, "Contact", form._gotcha.value).then(function (how) {
       if (how === "none") coquinaMailto(subject, fields);
       showThanks();
     }).catch(function () {

@@ -126,9 +126,10 @@
     if (A.roles) fields.Role = (A.roles.filter(function (r) { return r.key === state.role; })[0] || {}).label || "";
     scores.forEach(function (r) { fields[r.name] = label(r) + " (" + band(r.avg) + ")"; });
     Object.keys(state.words).forEach(function (q) { if (state.words[q].trim()) fields[q] = state.words[q].trim(); });
-    if (!state.sent) {
+    var shareBox = $("a-share");
+    if (!state.sent && (!shareBox || shareBox.checked)) {
       state.sent = true;
-      coquinaSend(A.title + " results: " + (first || emailEl.value.trim()), fields).catch(function () {});
+      coquinaSend(A.title + " results: " + (first || emailEl.value.trim()), fields, A.title).catch(function () {});
     }
   }
   $("r-retake").addEventListener("click", function () { state.answers = {}; state.words = {}; state.sent = false; state.page = 0; show("quiz"); });

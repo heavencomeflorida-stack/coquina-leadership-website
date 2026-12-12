@@ -169,6 +169,9 @@ textarea.input { resize: vertical; min-height: 120px; }
 .choice-row { display: flex; flex-wrap: wrap; gap: 10px; }
 .chip { font: inherit; font-size: 15px; font-weight: 600; padding: 12px 18px; min-height: 44px; border-radius: 999px; border: 2px solid var(--stone); background: var(--paper); color: var(--teal); cursor: pointer; }
 .chip[aria-pressed="true"] { border-color: var(--teal); background: var(--teal); color: var(--cream); }
+.optin { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 21px; color: var(--ink); cursor: pointer; }
+.optin input { width: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: var(--teal); }
+.optin em { color: var(--muted); font-style: normal; }
 fieldset.plain { margin: 0; padding: 0; border: none; display: flex; flex-direction: column; gap: 8px; }
 fieldset.plain legend { font-size: 14px; font-weight: 600; padding: 0 0 8px; }
 

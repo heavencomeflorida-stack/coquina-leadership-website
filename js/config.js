@@ -2,17 +2,15 @@
 // Coquina Leadership — site settings
 // ─────────────────────────────────────────────────────────────
 //
-// FORM_ENDPOINT: where the contact form and assessment results are sent.
+// SHEET_ENDPOINT: the Google Sheet "web app" link that saves every contact
+// message and finished assessment as a row (and emails an alert).
+// Dan sets up the sheet (see setup/README-google-sheet.md) and sends Steve the link.
+// Paste it between the quotes, save, and commit.
 //
-//   1. Create a free account at https://formspree.io with info@coquinaleadership.com
-//   2. Click "New form", name it "Coquina website"
-//   3. Copy the form URL it gives you (looks like https://formspree.io/f/abcdwxyz)
-//   4. Paste it between the quotes below, save, and push to GitHub.
-//
-// While this is empty, the contact form opens the visitor's own email app
-// with their message filled in, addressed to CONTACT_EMAIL, so no inquiry is lost.
+// While SHEET_ENDPOINT is empty, the contact form opens the visitor's own
+// email app with their message addressed to CONTACT_EMAIL, so no inquiry is lost.
 //
 window.COQUINA = {
-  FORM_ENDPOINT: "",
+  SHEET_ENDPOINT: "",
   CONTACT_EMAIL: "info@coquinaleadership.com"
 };

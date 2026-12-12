@@ -13,20 +13,17 @@
   });
 })();
 
-// Send a record to the form service, or fall back to the visitor's email app.
-// Returns a promise that resolves to "sent" or "mailto".
-window.coquinaSend = function (subject, fields) {
+// Send a record to the Google Sheet, or report "none" so the caller can fall back to email.
+// type is the sheet tab: "Contact", "Team Assessment" or "Leader Assessment".
+window.coquinaSend = function (subject, fields, type, gotcha) {
   var cfg = window.COQUINA || {};
-  if (cfg.FORM_ENDPOINT) {
-    var body = Object.assign({ _subject: subject }, fields);
-    return fetch(cfg.FORM_ENDPOINT, {
+  if (cfg.SHEET_ENDPOINT) {
+    return fetch(cfg.SHEET_ENDPOINT, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(body)
-    }).then(function (res) {
-      if (!res.ok) throw new Error("send failed");
-      return "sent";
-    });
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ type: type || "Contact", subject: subject, fields: fields, gotcha: gotcha || "" })
+    }).then(function () { return "sent"; });
   }
   return Promise.resolve("none");
 };
