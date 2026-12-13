@@ -11,6 +11,6 @@
 // email app with their message addressed to CONTACT_EMAIL, so no inquiry is lost.
 //
 window.COQUINA = {
-  SHEET_ENDPOINT: "",
+  SHEET_ENDPOINT: "https://script.google.com/macros/s/AKfycbxsgBVO-C87CjDpsJLnQItyq8hsmWDJQ_nX_gcZF7InXnf1QNLv0RZxX5Q2Hlq_Ito3Ng/exec",
   CONTACT_EMAIL: "info@coquinaleadership.com"
 };
