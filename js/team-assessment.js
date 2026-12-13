@@ -1,5 +1,6 @@
 // Coquina Team Assessment — Dan's version, rendered for the live site.
-(function () {
+(function boot() {
+  if (!document.getElementById("app") || !window.DAN) return setTimeout(boot, 30);
   var D = window.DAN, C = D.C, S = D.S, SERIF = D.SERIF, esc = D.esc;
   var LAYERS = [
     { name: "Trust", tagline: "What holds us together", qs: [

@@ -1,5 +1,6 @@
 // Coquina Leader Assessment — Dan's version, rendered for the live site.
-(function () {
+(function boot() {
+  if (!document.getElementById("app") || !window.DAN) return setTimeout(boot, 30);
   var D = window.DAN, C = D.C, S = D.S, SERIF = D.SERIF, esc = D.esc;
   var LAYERS = [
     { name: "Grounded Leaders", tagline: "The foundation", intro: "What the whole team stands on. Leaders secure in who they are free their people to flourish.", qs: [

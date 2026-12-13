@@ -183,6 +183,7 @@ window.DAN = (function () {
 
   var RESULTS_URL = "https://script.google.com/macros/s/AKfycbwruOjqxkijj73-slCZi-iTjDHrVXJfIbeb9kPcMxjiTF0lwXQnUNIZIMrfcnPmijjFxA/exec";
   function sendToCoquina(payload) {
+    if (window.COQUINA && window.COQUINA.NO_SEND) return; // design-file preview: never send
     var url = (window.COQUINA && window.COQUINA.RESULTS_URL) || RESULTS_URL;
     if (!url) return;
     try { fetch(url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).catch(function () {}); } catch (e) {}
