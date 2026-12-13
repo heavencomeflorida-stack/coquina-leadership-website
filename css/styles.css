@@ -123,7 +123,7 @@ textarea.input { resize: vertical; min-height: 120px; }
 .model-copy p { margin: 0; font-family: var(--serif); font-size: 19px; line-height: 30px; color: var(--cream); }
 .model-copy .btn-row { justify-content: flex-start; padding-top: 12px; }
 .pyramid { flex: 1 1 420px; display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.pyramid li { border-radius: 6px; padding: 14px 16px; text-align: center; font-size: 16px; font-weight: 600; color: var(--harbor); }
+.pyramid li { position: relative; border-radius: 6px; padding: 14px 44px; text-align: center; font-size: 16px; font-weight: 600; color: var(--harbor); }
 .why { flex: 1 1 100%; border-top: 1px solid rgba(162,181,173,0.35); padding-top: 40px; display: flex; flex-wrap: wrap; gap: 20px 28px; align-items: center; }
 .why img { flex: none; width: 56px; height: 48px; display: block; object-fit: contain; }
 .why p { flex: 1 1 600px; margin: 0; font-family: var(--serif); font-size: 20px; line-height: 32px; color: var(--cream); }
@@ -380,3 +380,48 @@ table.grid .qn { display: inline-block; width: 26px; font-size: 12px; font-weigh
 .g-close { margin: 0; flex: 1 1 380px; font-family: var(--serif); font-size: 18px; line-height: 28px; color: var(--shell-gold); }
 .guide-box .btn-teal { background: var(--sun-gold); color: var(--harbor); }
 @media (max-width: 760px) { .guide-box { padding: 24px 20px; } .guide-box h2 { font-size: 26px; } }
+
+/* ---------- Team & Leader Assessments (Dan's design) ---------- */
+.dn-body { background: #FAF5EC; }
+.dn-app { font-family: Inter, system-ui, sans-serif; color: #1F2A2E; }
+.dn-app button:disabled { opacity: 0.45; cursor: not-allowed; }
+.dn-app a { color: #0E4A52; }
+.dn-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 20px; }
+.dn-grid2.tight { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; }
+.dn-app .guide-box, .dn-app .team-callout { margin: 0; }
+@media (max-width: 720px) {
+  .dn-app main { padding-left: 18px !important; padding-right: 18px !important; }
+  .dn-app .dn-card { padding: 30px 22px !important; }
+  .dn-app h1 { font-size: 34px !important; line-height: 42px !important; }
+  .dn-app .dn-scale .end { display: none; }
+  .dn-app .dn-scale button { width: 46px !important; height: 46px !important; }
+  .dn-app .dn-bar { grid-template-columns: minmax(0, 1fr) 96px !important; row-gap: 6px; }
+  .dn-app .dn-bar > div { grid-column: 1 / -1; grid-row: 2; }
+}
+@media print {
+  .dn-body { background: #fff; }
+  .dn-app .no-print { display: none !important; }
+  .dn-app * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .dn-app .report { padding: 0 !important; max-width: none !important; }
+  .dn-app section { break-inside: avoid; }
+}
+.dn-app .team-teaser a { color: var(--sun-gold); }
+.dn-app .guide-box a.btn { color: var(--harbor); }
+
+/* ---------- Report brand (Coquina sample reports) ---------- */
+.dn-body.dn-on-report { background: #F6EFDF; }
+.dn-report .guide-box { border-radius: 10px; }
+.dn-report .guide-box h2 { font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 36px; line-height: 42px; }
+.dn-report .g-close { font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-style: italic; font-weight: 600; font-size: 22px; line-height: 30px; color: #D4AE6A; }
+.dn-report .guide-box .btn-teal { border-radius: 6px; }
+.dn-report .callout.team-callout { background: #FBF6EA; border: 1.5px solid #C9B086; border-radius: 10px; }
+.dn-report .callout.team-callout .tag { color: #8A6B34; letter-spacing: 0.2em; }
+.dn-report .callout.team-callout .big { font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 30px; line-height: 36px; }
+@media (max-width: 720px) {
+  .dn-report .dn-band h1 { font-size: 46px !important; line-height: 50px !important; }
+  .dn-app .dn-scale-row, .dn-app .dn-bar-head { display: none !important; }
+}
+@media print { .dn-body.dn-on-report { background: #F6EFDF; } }
+
+.pyramid li .pyr-n { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); }
+.pyramid li[style*="padding: 15px 16px"] { padding-left: 44px !important; padding-right: 44px !important; }
