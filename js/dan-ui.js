@@ -136,7 +136,7 @@ window.DAN = (function () {
   }
 
   function step(n, title, paras, extra) {
-    return '<div style="display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px"><span style="font-family: ' + CORM + '; font-style: italic; font-weight: 600; font-size: 38px; line-height: 36px; color: ' + T.goldItalic + '">' + n + "</span>" +
+    return '<div class="dn-keep" style="display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px"><span style="font-family: ' + CORM + '; font-style: italic; font-weight: 600; font-size: 38px; line-height: 36px; color: ' + T.goldItalic + '">' + n + "</span>" +
       '<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: ' + CORM + '; font-size: 27px; line-height: 32px; font-weight: 600; color: ' + T.teal + '">' + title + "</h3>" +
       paras.map(function (p) { return '<p style="' + R.body + '">' + p + "</p>"; }).join("") + (extra || "") + "</div></div>";
   }
@@ -152,8 +152,9 @@ window.DAN = (function () {
       if (hit) flagged++;
       return '<li class="' + (hit ? "hit" : "") + '"><span>' + it.t + "</span>" + (hit ? '<span class="g-flag">Your scores show this</span>' : "") + "</li>";
     }).join("");
-    var intro = o.guide.intro + (flagged ? " Your scores already show " + (flagged === 1 ? "one of them." : flagged + " of them.") : "");
-    return '<section class="guide-box" aria-labelledby="g-title"><div class="g-head"><h2 id="g-title">When to bring in a coach</h2><p class="g-intro">' + intro + "</p></div>" +
+    var NUM = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven"];
+    var shows = flagged ? '<p class="g-intro g-shows">' + (NUM[flagged] || flagged) + (flagged === 1 ? " of these shows up in your results, marked below." : " of these show up in your results, marked below.") + "</p>" : "";
+    return '<section class="guide-box" aria-labelledby="g-title"><div class="g-head"><h2 id="g-title">When to bring in a coach</h2><p class="g-intro">' + o.guide.intro + "</p>" + shows + "</div>" +
       '<ul class="g-list">' + items + '</ul><div class="g-foot"><p class="g-close">' + o.guide.close + '</p><a class="btn btn-teal" href="index.html#connect" target="_blank" rel="noopener">Let’s talk it through</a></div></section>';
   }
 
@@ -169,7 +170,7 @@ window.DAN = (function () {
   }
 
   function finale(noteHtml) {
-    return '<div style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">' +
+    return '<div class="dn-finale" style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">' +
       '<button type="button" class="no-print" data-act="pdf" style="font: inherit; font-size: 17px; font-weight: 600; padding: 18px 36px; border-radius: 6px; border: none; background: ' + T.teal + "; color: " + T.cream + '; cursor: pointer; min-height: 56px; display: inline-flex; align-items: center; gap: 12px">' + DL + "Download my report (PDF)</button>" +
       (noteHtml || "") + '<button type="button" class="no-print" data-act="retake" style="' + S.link + '">Retake the assessment</button></div>';
   }

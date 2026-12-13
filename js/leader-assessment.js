@@ -94,7 +94,7 @@
       leaderMove: "Name the future plainly and often, then decide and move.",
       move1: "Write the direction and your top three priorities on one page. Share it, then ask each person to say it back in their own words. Where their words differ is where to work.",
       move2: "Open every leadership meeting for the next month by linking one piece of work to where you’re headed. Once a decision is made, back it fully, even if you argued against it." },
-    { meaning: "You put the team ahead of your own area. You share information, invite input from others and help peers succeed. You build bridges where others build walls.",
+    { meaning: "You think beyond your own department. You share information, invite input from other areas and help your peers succeed. You build bridges where others build walls.",
       gives: "A team that works as one stone rather than a pile of separate shells. Problems get solved across departments instead of bouncing between them.",
       watch: "Don’t let collaboration become consensus. Inviting everyone’s input is a strength; waiting for everyone to agree before acting isn’t.",
       through: "Use the bridges you’ve built. Ask a peer in another area to partner with you on your growth edge and check in with you each month.",
@@ -258,7 +258,7 @@
       '<div style="display: flex; flex-direction: column"><div class="dn-bar dn-bar-head" style="display: grid; grid-template-columns: minmax(150px, 200px) minmax(0, 1fr) 120px; column-gap: 18px; padding-bottom: 8px; border-bottom: 1px solid ' + T.sandLine + '"><span style="' + L + '; font-size: 10px">Layer</span><span style="' + L + '; font-size: 10px">Your score (1–5)</span><span style="' + L + '; font-size: 10px; text-align: right">You</span></div>' + bars + scaleRow + legend + "</div>" +
       '<p style="' + RS.small + '">These scores describe how you see your own leadership over the past six months. They measure habits, not your worth or your potential.</p></section>' +
       '<section aria-label="Your strongest layer" style="' + RS.section + '">' + D.sectionTitle("02", "Your strongest layer · " + sg.name, sg.avg) +
-      '<p style="' + RS.lead + '">' + sg.meaning + '</p><p style="' + RS.body + '">This is the part of your leadership you probably notice least, because it costs you the least. Your team is relying on it whether or not anyone has said so.</p>' +
+      '<p style="' + RS.lead + '">' + sg.meaning + '</p><p style="' + RS.body + '">Because it comes naturally, this is the part of your leadership you probably notice least. It still takes effort, but it has become second nature, and your team is relying on it whether or not anyone has said so.</p>' +
       '<div class="dn-grid2 tight"><div style="' + RS.cardTeal + '"><span style="' + LD + '">What it gives your team</span><p style="margin: 0; font-size: 15px; line-height: 24px; color: ' + T.cream + '">' + sg.gives + "</p></div>" +
       '<div style="' + RS.cardDash + '"><span style="' + L + '">Watch for</span><p style="margin: 0; font-size: 15px; line-height: 24px; color: ' + T.ink + '">' + sg.watch + "</p></div></div></section>" +
       '<section aria-label="Your growth edge" style="' + RS.section + '">' + D.sectionTitle("03", "Your growth edge · " + g.name, g.avg) +
@@ -270,9 +270,9 @@
       '<section aria-label="The foundation" style="' + RS.section + '">' + D.sectionTitle("04", "The foundation · Grounded Leaders", R.scores[0].avg.toFixed(1)) +
       '<p style="' + RS.body + '">Every team stands on its leaders. This layer asks whether you lead from security or from a need to be needed, and it shapes every layer above it.</p><p style="' + RS.lead + '">' + R.foundationRead + "</p>" +
       (R.foundLows.length ? '<div style="' + RS.cardSand + '"><span style="' + L + '; color: ' + T.teal + '">Statements to look at closely</span>' + lowList(R.foundLows) + "</div>" : "") + "</section>" +
-      '<section aria-label="Your next moves" style="display: flex; flex-direction: column; gap: 20px; border-top: 1px solid ' + T.sand + '; padding-top: 36px">' + D.sectionTitle("05", "What to do", "differently from here") +
+      '<section aria-label="Your next moves" style="display: flex; flex-direction: column; gap: 20px; border-top: 1px solid ' + T.sand + '; padding-top: 36px">' + '<div class="dn-keep" style="display: flex; flex-direction: column; gap: 20px">' + D.sectionTitle("05", "What to do", "differently from here") +
       '<p style="' + RS.body + '">You don’t need to change everything. Small, specific changes, kept up for ninety days, are what move a layer.</p>' +
-      D.step(1, R.growStart, [g.move1, g.move2], '<p style="margin: 0; font-family: ' + CORM + '; font-size: 19px; line-height: 26px; font-style: italic; color: ' + T.goldItalic + '">The leader’s move: ' + g.leaderMove + "</p>") +
+      D.step(1, R.growStart, [g.move1, g.move2], '<p style="margin: 0; font-family: ' + CORM + '; font-size: 19px; line-height: 26px; font-style: italic; color: ' + T.goldItalic + '">The leader’s move: ' + g.leaderMove + "</p>") + "</div>" +
       D.step(2, "Grow it through your strength", ["Don’t try to become a different leader. Use what already comes naturally. " + sg.through]) +
       D.step(3, "Ask two people one question", ["Choose two people who see you lead every week. Ask them: “" + ASK[R.gB.li] + "” Listen, thank them and don’t explain yourself. Their answer is the other half of this report."]) +
       D.step(4, "Make one 90-day commitment", ["Before you write it, sit with two questions. Which statement was hardest to score honestly? And where does " + WEEK[R.gB.li] + " show up in your week?"],

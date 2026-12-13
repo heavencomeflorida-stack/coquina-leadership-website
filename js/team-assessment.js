@@ -42,7 +42,7 @@
   var TG = [
     { short: "People feel safe being honest about mistakes and needs.",
       meaning: "Your team feels safe. People can admit a mistake, ask for help and say what they think without bracing for the cost. That safety is what every other layer is built on.",
-      build: "Use it to go one layer up. A team with real trust is ready for honest debate - the next step is to make disagreement normal, not rare.",
+      build: "Use it to go one layer up, to Healthy Conflict. A team with real trust is ready for honest debate, so the next step is to make disagreement normal, not rare.",
       low: "You see a team where people hold back. Mistakes get hidden, help goes unasked for and good intentions aren’t always assumed.",
       cost: "Without trust, conflict turns personal or goes underground and people protect themselves instead of the team. Every layer above it carries the weight.",
       erodes: "Mistakes handled harshly in public, leaders who never admit their own and people who only know each other by their job titles.",
@@ -51,7 +51,7 @@
       qs: ["What would make it easier to admit a mistake on this team?", "When did you last ask a teammate for help, and how did it go?", "What’s one thing about you that would help the team work with you?"] },
     { short: "Disagreement is open, direct and about ideas.",
       meaning: "Your team argues well. Ideas get tested, feedback goes straight to the person and disagreement doesn’t damage relationships. That pressure is what makes decisions stronger.",
-      build: "Use it to sharpen direction. A team that can disagree well can commit to a clear vision - make sure every debate ends in a decision everyone backs.",
+      build: "Use it to go one layer up, to Vision. A team that can disagree well can commit to a clear direction, so make sure every debate ends in a decision everyone backs.",
       low: "You see a team that avoids hard conversations. Disagreement stays quiet in the room and comes out afterwards, or problems grow before anyone names them.",
       cost: "When conflict is avoided, decisions are made on half the information and commitment is thin. People agree in the meeting and do their own thing after it.",
       erodes: "Artificial harmony, feedback that travels sideways instead of directly and a leader who signals, even quietly, that disagreement isn’t welcome.",
@@ -60,7 +60,7 @@
       qs: ["What’s a conversation this team needs to have but keeps avoiding?", "How do we usually find out someone disagrees - in the room or afterwards?", "What would help you say the hard thing earlier?"] },
     { short: "This team knows where it’s going and why.",
       meaning: "Your team is clear on where it’s headed. People can name the priorities, see how their own work connects and leave meetings knowing what was decided. That clarity lets people move without waiting to be told.",
-      build: "Use it to work across the team. When everyone shares the same picture, it’s easier to share information, lend a hand and put team goals first.",
+      build: "Use it to go one layer up, to Collaboration. When everyone shares the same picture, it’s easier to share information, lend a hand and put team goals first.",
       low: "You see a team that isn’t sure where it’s headed. Priorities differ from person to person, and the urgent crowds out the important.",
       cost: "Without a shared direction, effort scatters. Good people work hard on different things, and collaboration feels like a distraction rather than the job.",
       erodes: "Priorities that change without explanation, too many “top” priorities and meetings that end without clear decisions or owners.",
@@ -69,7 +69,7 @@
       qs: ["If we each wrote down our top three priorities, how many would match?", "What urgent work is crowding out the important?", "How does your own work connect to where we’re going?"] },
     { short: "People share, help and put the team first.",
       meaning: "Your team works as one. Information moves freely, credit is shared and people step in to help without being asked. Many shells, one stone.",
-      build: "Use it to raise the bar together. A team that trusts each other’s help is ready to hold one another to a high standard as peers.",
+      build: "Use it to go one layer up, to Accountability. A team that trusts each other’s help is ready to hold one another to a high standard as peers.",
       low: "You see a group of individuals more than a team. Information gets held, credit is competed for and people mostly stay in their own lane.",
       cost: "When people work in silos, the team only ever performs as well as its separate parts. Problems fall into the gaps between roles.",
       erodes: "Goals and rewards that are only individual, competition for credit and a team too busy to notice when someone is struggling.",
@@ -78,7 +78,7 @@
       qs: ["Where does information get stuck between us?", "When did someone on this team last help you without being asked?", "What’s one goal we can only reach together?"] },
     { short: "Peers hold each other to a high standard.",
       meaning: "Your team holds the bar high. Commitments are kept, the standard is clear and people respectfully call it out when things slip - with the leader too.",
-      build: "Use it to deliver. A team that holds itself to a standard is ready to focus hard on shared results.",
+      build: "Use it to go one layer up, to Outcomes. A team that holds itself to a standard is ready to focus hard on shared results.",
       low: "You see a team where standards slip without anyone saying so. Commitments drift, and holding people to account is left to the leader or to no one.",
       cost: "Without peer accountability, the strongest performers carry the rest, resentment builds quietly and results become a matter of luck.",
       erodes: "An unclear standard, different rules for different people and a team that waits for the leader to raise every concern.",
@@ -186,8 +186,8 @@
     if (layerSpread <= 2) flags.push({ title: "An even stone", text: "Your layers all scored within two points of each other. Start with the lowest, nearer the bedrock, but expect the whole stone to move together." });
     else {
       var nearTop = scores.filter(function (r) { return byHigh[0].sum - r.sum <= 1; }).length;
-      if (nearTop === 2) flags.push({ title: "Close call at the top", text: byHigh[0].name + " and " + byHigh[1].name + " are within a point of each other, so you have two strengths to build on." });
-      else if (nearTop >= 3) flags.push({ title: "Several strengths", text: ["", "", "Two", "Three", "Four", "Five", "Six"][nearTop] + " of your layers are within a point of the top, so your team has several strengths to build on. We’ve shown " + byHigh[0].name + ", the one nearest the bedrock." });
+      if (nearTop === 2) flags.push({ title: "Close call at the top", text: byHigh[0].name + " and " + byHigh[1].name + " scored within one point of each other, so you have two strengths to build on." });
+      else if (nearTop >= 3) flags.push({ title: "Several strengths", text: ["", "", "Two", "Three", "Four", "Five", "Six"][nearTop] + " of your layers scored within one point of your highest, so your team has several strengths to build on. We’ve highlighted " + byHigh[0].name + ", the one closest to the foundation." });
     }
     return { scores: scores, allQs: allQs, strong: strong, crack: crack, crackLabel: crackLabel, crackShort: crackShort, buildIntro: buildIntro,
       hasSpread: !!spreadL && spreadL.d >= 3, spread: spreadL, topQs: topQs, lowQs: lowQs, flags: flags, date: D.dateStr() };
@@ -239,11 +239,12 @@
       '<p style="margin: 0; font-size: 16px; line-height: 26px; color: ' + T.soft + '"><strong style="color: ' + T.cream + '">What tends to erode it.</strong> ' + cr.erodes + "</p></div></div></section>" +
       '<section aria-label="Questions to take to your team" style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid ' + T.sand + '; padding-top: 36px"><div style="margin-bottom: 8px">' + D.sectionTitle("05", "Questions to take", "to your team") + "</div>" +
       cr.qs.map(function (t, i) { return '<div style="display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 10px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid ' + T.sand + '"><span style="font-size: 13px; font-weight: 600; color: ' + T.goldText + '">' + (i + 1) + '</span><span style="font-family: ' + CORM + '; font-style: italic; font-weight: 500; font-size: 23px; line-height: 31px; color: ' + T.ink + '">' + t + "</span></div>"; }).join("") + "</section>" +
+      '<div class="dn-keep-end" style="display: flex; flex-direction: column; gap: 40px">' +
       '<section aria-label="Your next moves" style="display: flex; flex-direction: column; gap: 20px; border-top: 1px solid ' + T.sand + '; padding-top: 36px">' + D.sectionTitle("06", "What your team", "can do next") +
       D.step(1, "Start with " + cr.name, [cr.move1, cr.move2]) +
       D.step(2, "Talk about it together", ["Share this report with your team and give one meeting to the questions above. Agree on one change you’ll make together, and who will keep it on the agenda."]) +
-      D.step(3, "See the whole team’s view", ["This report shows one view: yours. When everyone on the team takes the assessment, the report adds what one person can’t see: how widely the team agrees on each layer, and how the leader’s view compares with the team’s. That gap is often where the most important conversations begin. Connect with us below to talk about running it with your team."]) + "</section>" +
-      D.coquinaBlocks(BLOCKS, R.scores) +
+      D.step(3, "See the whole team’s view", ["This report shows one view: yours. Running it with the whole team shows where you agree, where you split and how the leader’s view compares."]) + "</section>" +
+      D.coquinaBlocks(BLOCKS, R.scores) + "</div>" +
       D.finale();
     return D.reportWrap(head, inner);
   }
