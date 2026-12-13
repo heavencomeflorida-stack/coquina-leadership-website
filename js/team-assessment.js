@@ -166,9 +166,9 @@
     var lowTie = byLow[1] && byLow[1].sum === byLow[0].sum;
     var crackLabel = crack.sum <= 14 ? "The crack" : "Start here";
     var crackShort = crack.sum <= 14
-      ? (below === 1 ? "The only layer scoring 14 or under, so this is where to start." : "The lowest of " + below + " layers scoring 14 or under" + (lowTie ? ", and the one nearest the bedrock." : "."))
-      : "Your lowest layer" + (lowTie ? " (tied), and the one nearest the bedrock" : "") + ". Nothing is cracked, but this is where your next gain is.";
-    var buildIntro = lowTie ? crack.name + " and " + byLow[1].name + " are tied as your lowest layers. Every layer stands on the one beneath it, so start with " + crack.name + ", nearer the bedrock." : "Every layer stands on the one beneath it, so build from your lowest layer up.";
+      ? (below === 1 ? "The only layer scoring 14 or under, so this is where to start." : "The lowest of " + below + " layers scoring 14 or under" + (lowTie ? ", and the one nearest the foundation." : "."))
+      : "Your lowest layer" + (lowTie ? " (tied), and the one nearest the foundation" : "") + ". Nothing is cracked, but this is where your next gain is.";
+    var buildIntro = lowTie ? crack.name + " and " + byLow[1].name + " are tied as your lowest layers. Every layer stands on the one beneath it, so start with " + crack.name + ", nearer the foundation." : "Every layer stands on the one beneath it, so build from your lowest layer up.";
     var spreadL = null;
     scores.forEach(function (r) {
       var vals = allQs.filter(function (q) { return q.layer === r.name; }).map(function (q) { return q.v; });
@@ -183,7 +183,7 @@
     var flags = [];
     if (allAvg >= 4.6) flags.push({ title: "A note on how you answered", text: "You rated your team very highly across the board. That may be exactly right. It’s also worth asking whether everyone on the team would see it the same way - running it with the whole team will tell you." });
     else if (allAvg <= 2.5) flags.push({ title: "A note on how you answered", text: "You rated your team low on most statements. That honesty is a real starting point. Don’t try to fix six layers at once - the report below shows where to begin." });
-    if (layerSpread <= 2) flags.push({ title: "An even stone", text: "Your layers all scored within two points of each other. Start with the lowest, nearer the bedrock, but expect the whole stone to move together." });
+    if (layerSpread <= 2) flags.push({ title: "An even stone", text: "Your layers all scored within two points of each other. Start with the lowest, nearer the foundation, but expect the whole stone to move together." });
     else {
       var nearTop = scores.filter(function (r) { return byHigh[0].sum - r.sum <= 1; }).length;
       if (nearTop === 2) flags.push({ title: "Close call at the top", text: byHigh[0].name + " and " + byHigh[1].name + " scored within one point of each other, so you have two strengths to build on." });
@@ -195,6 +195,8 @@
 
   function results() {
     var R = compute(), T = D.T, CORM = D.CORM, L = D.LBL, LD = D.LBL_D, RS = D.R;
+    var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    var fmtDate = function (d) { var n = d.getDate(), sf = (n % 10 === 1 && n !== 11) ? "st" : (n % 10 === 2 && n !== 12) ? "nd" : (n % 10 === 3 && n !== 13) ? "rd" : "th"; return MONTHS[d.getMonth()] + " " + n + sf + ", " + d.getFullYear(); };
     var widths = [100, 91, 82, 73, 64, 55, 46];
     var base = "box-sizing: border-box; min-height: 60px; border-radius: 6px; padding: 9px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-align: center; ";
     var nameS = "font-family: Inter, sans-serif; font-size: 12.5px; line-height: 16px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: ";
@@ -202,50 +204,80 @@
       var b = band(r.sum);
       var fill = b === "Solid stone" ? "background: " + T.teal + "; border: 1.5px solid " + T.teal : b === "Holding" ? "background: " + T.sand + "; border: 1.5px solid " + T.sandLine : "background: transparent; border: 1.5px dashed " + T.dash;
       var nc = b === "Solid stone" ? T.cream : T.teal, sc = b === "Solid stone" ? T.gold : b === "Holding" ? T.teal : T.goldText;
-      var lbl = b === "A crack" ? "Crack in the bedrock" : b;
-      return '<div style="' + base + "width: " + widths[r.li + 1] + "%; " + fill + '"><span style="' + nameS + nc + '">' + r.name +
-        '</span><span style="font-size: 13px; line-height: 18px; color: ' + sc + '"><strong>' + r.sum + "</strong> · " + lbl + "</span></div>";
+      return '<div style="' + base + "width: " + widths[r.li + 1] + "%; " + fill + '"><span style="' + nameS + nc + '">' + r.name + '</span><span style="font-size: 13px; line-height: 18px; color: ' + sc + '"><strong>' + r.sum + "</strong> · " + (b === "A crack" ? "A crack" : b) + "</span></div>";
     }).join("") + '<div style="' + base + 'min-height: 48px; width: 100%; background: ' + T.sandLight + '; border: 1.5px solid ' + T.sandLight + '"><span style="' + nameS + T.muted + '">Grounded Leaders</span><span style="font-size: 12px; line-height: 16px; color: ' + T.muted + '">In the Leader Assessment</span></div>';
     var kv = function (label, html) { return '<div style="display: flex; flex-direction: column; gap: 5px"><span style="' + L + '">' + label + '</span><p style="margin: 0; font-size: 15.5px; line-height: 24px; color: ' + T.ink + '">' + html + "</p></div>"; };
     var qcard = function (q, low) {
-      return '<div style="background: ' + T.card + "; border: " + (low ? "1.5px dashed " + T.dash : "1px solid " + T.sand) + '; border-radius: 6px; padding: 14px 18px; display: grid; grid-template-columns: minmax(0, 1fr) 48px; column-gap: 12px; align-items: center">' +
-        '<div style="display: flex; flex-direction: column; gap: 4px"><span style="' + L + '; font-size: 10px">Q' + q.n + " · " + q.layer + '</span><span style="font-size: 15px; line-height: 22px; color: ' + T.ink + '">' + q.text + "</span></div>" +
-        '<span style="font-family: Inter, sans-serif; font-weight: 600; font-size: 24px; color: ' + (low ? T.goldText : T.teal) + '; text-align: right">' + q.v + "</span></div>";
+      return '<div style="background: ' + T.card + "; border: " + (low ? "1.5px dashed " + T.dash : "1px solid " + T.sand) + '; border-radius: 6px; padding: 12px 16px; display: grid; grid-template-columns: minmax(0, 1fr) 44px; column-gap: 12px; align-items: center">' +
+        '<div style="display: flex; flex-direction: column; gap: 4px"><span style="' + L + '; font-size: 10px">Q' + q.n + " · " + q.layer + '</span><span style="font-size: 14.5px; line-height: 21px; color: ' + T.ink + '">' + q.text + "</span></div>" +
+        '<span style="font-weight: 600; font-size: 22px; color: ' + (low ? T.goldText : T.teal) + '; text-align: right">' + q.v + "</span></div>";
     };
     var key = function (sw, t) { return '<span style="display: flex; align-items: center; gap: 10px"><span style="width: 22px; height: 14px; border-radius: 3px; box-sizing: border-box; ' + sw + '"></span>' + t + "</span>"; };
-    var cr = R.crack, sg = R.strong;
-    var head = D.reportHead({ left: "Coquina Leadership", right: "Your view of your team", title: "Team", meta: [["Name", st.name || "—"], ["Organization", st.org || "—"], ["Role", st.role === "member" ? "Team member" : "Team leader"], ["Date", R.date]] });
-    var inner = D.note("A copy of your report is on its way to <strong>" + esc(st.email) + "</strong>.") +
-      D.flags(R.flags) +
-      '<section aria-label="The team stone" style="display: flex; flex-direction: column; gap: 22px">' + D.sectionTitle("01", "The Team", "Stone") +
+    var cr = R.crack, sg = R.strong, n = 0, num = function () { n += 1; return "0" + n; };
+    // What we notice (team version of the Leader Report rules)
+    var items = [], sc = R.scores, byLow = sc.slice().sort(function (a, b) { return a.sum - b.sum || a.li - b.li; }), byHigh = sc.slice().sort(function (a, b) { return b.sum - a.sum || a.li - b.li; });
+    if (byHigh[0].sum - byLow[0].sum >= 5) items.push({ h: "Your team’s greatest strength and its lowest layer may be connected.", t: sg.name + " is your strongest layer (" + sg.sum + " / 25) and " + cr.name + " your lowest (" + cr.sum + " / 25). It’s worth asking whether being strong at one makes the other harder." });
+    if (sc[0].sum >= 20 && sc[1].sum <= 17) items.push({ h: "There’s trust in the bank - and the team isn’t spending it yet.", t: "Trust scores " + sc[0].sum + " / 25. People believe the best about each other, which makes honest debate far safer than it feels. The team can afford to say the harder thing." });
+    if (R.hasSpread) items.push({ h: "Mixed signals in " + R.spread.name + ".", t: "Statements in " + R.spread.name + " range from " + R.spread.min + " to " + R.spread.max + ". Some things here are working well and some aren’t - the statements below show which." });
+    if (byHigh[0].sum - byLow[0].sum <= 2) items.push({ h: "Your stone is even.", t: "All six layers sit within " + (byHigh[0].sum - byLow[0].sum) + " points of each other. That’s a sign of a balanced team - and it means the whole team’s view will tell you far more than one person’s can." });
+    var nItems = items.length; items = items.slice(0, 3);
+    if (!items.length) items.push({ h: "Your strongest and lowest layers.", t: sg.name + " (" + sg.sum + " / 25) is where your team works most naturally, and " + cr.name + " (" + cr.sum + " / 25) is where a small change will make the biggest difference." });
+    var putTogether = nItems >= 2 ? "A team whose strength in " + sg.name + " is real - and whose next step is " + cr.name + ". Small, steady changes there will lift everything above it." : "";
+    var retake = new Date(); retake.setDate(retake.getDate() + 90);
+    var head = D.reportHead({ left: "Coquina Leadership", right: "Your view of your team", title: "Team", meta: [["Name", st.name || "—"], ["Organization", st.org || "—"], ["Role", st.role === "member" ? "Team member" : "Team leader"], ["Date", R.date]],
+      extra: '<div style="border-top: 1px solid rgba(212,174,106,0.3); padding-top: 16px; display: flex; flex-wrap: wrap; gap: 14px 56px">' +
+        '<div style="display: flex; flex-direction: column; gap: 4px"><span style="' + LD + '; font-size: 10px">Your strongest layer</span><span style="font-family: ' + CORM + '; font-size: 30px; line-height: 36px; color: ' + T.cream + '">' + sg.name + "</span></div>" +
+        '<div style="display: flex; flex-direction: column; gap: 4px"><span style="' + LD + '; font-size: 10px">Where to start</span><span style="font-family: ' + CORM + '; font-size: 30px; line-height: 36px; color: ' + T.cream + '">' + cr.name + "</span></div></div>" });
+    var s01 = '<section aria-label="The team stone" style="display: flex; flex-direction: column; gap: 22px">' + D.sectionTitle(num(), "The Team", "Stone") +
       '<div style="display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: center"><div aria-label="Your team stone, Trust at the base and Outcomes at the top" style="flex: 1 1 420px; display: flex; flex-direction: column; align-items: center; gap: 10px">' + stone + "</div>" +
-      '<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 20px">' +
-      kv("Strongest layer", "<strong>" + sg.name + ", " + sg.sum + ".</strong> " + sg.short) + kv(R.crackLabel, "<strong>" + cr.name + ", " + cr.sum + ".</strong> " + R.crackShort) +
-      (R.hasSpread ? kv("Mixed signals", "<strong>" + R.spread.name + ": statements from " + R.spread.min + " to " + R.spread.max + ".</strong> Some things here are working well and some aren’t. The statements below show which.") : "") +
+      '<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 20px">' + kv("Strongest layer", "<strong>" + sg.name + ", " + sg.sum + ".</strong> " + sg.short) + kv(R.crackLabel, "<strong>" + cr.name + ", " + cr.sum + ".</strong> " + R.crackShort) +
       '<div style="border-top: 1px solid ' + T.sand + '; padding-top: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: ' + T.ink + '"><span style="' + L + '">Key · Layer score out of 25</span>' +
-      key("background: " + T.teal, "20–25 Solid stone") + key("background: " + T.sand + "; border: 1px solid " + T.sandLine, "15–19 Holding") + key("border: 1.5px dashed " + T.dash, "14 and under: Crack in the bedrock") + "</div></div></div>" +
-      '<p style="' + RS.small + '">Layer 01, Grounded Leaders, is assessed person by person in the Leader Assessment. This one covers the team.</p></section>' +
-      '<section aria-label="What’s working well and what needs attention" style="display: flex; flex-direction: column; gap: 18px; border-top: 1px solid ' + T.sand + '; padding-top: 36px">' + D.sectionTitle("02", "What’s working well", "&amp; what needs attention") +
-      '<div style="display: flex; flex-wrap: wrap; gap: 24px"><div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 12px"><span style="' + L + '; color: ' + T.teal + '">Your highest-scoring statements</span>' + R.topQs.map(function (q) { return qcard(q, false); }).join("") + "</div>" +
-      '<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 12px"><span style="' + L + '">Your lowest-scoring statements</span>' + R.lowQs.map(function (q) { return qcard(q, true); }).join("") + "</div></div>" +
-      '<p style="' + RS.small + '">Statement scores out of 5.</p></section>' +
-      '<section aria-label="Your strongest layer" style="' + RS.section + '">' + D.sectionTitle("03", "Your strongest layer · " + sg.name, sg.sum + " / 25") +
-      '<p style="' + RS.lead + '">' + sg.meaning + '</p><div style="' + RS.cardTeal + '"><span style="' + LD + '">Build on it</span><p style="margin: 0; font-size: 15px; line-height: 24px; color: ' + T.cream + '">' + sg.build + "</p></div></section>" +
-      '<section aria-label="Where to build first" style="' + RS.section + '">' + D.sectionTitle("04", "Where to", "build first") +
-      '<div style="background: ' + T.teal + '; border-radius: 10px; padding: 30px 34px; display: flex; flex-wrap: wrap; gap: 18px 36px; align-items: flex-start"><div style="flex: 0 0 200px; display: flex; flex-direction: column; gap: 6px">' +
-      '<span style="' + LD + '">Layer 0' + cr.num + '</span><span style="font-family: ' + CORM + '; font-size: 38px; line-height: 42px; font-weight: 600; color: ' + T.cream + '">' + cr.name + '</span><span style="font-family: ' + CORM + '; font-style: italic; font-weight: 600; font-size: 21px; color: ' + T.gold + '">' + cr.tagline + "</span></div>" +
-      '<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 12px"><p style="margin: 0; font-size: 16px; line-height: 26px; color: ' + T.cream + '">' + R.buildIntro + " " + cr.low + "</p>" +
-      '<p style="margin: 0; font-size: 16px; line-height: 26px; color: ' + T.soft + '"><strong style="color: ' + T.cream + '">Why it matters.</strong> ' + cr.cost + "</p>" +
-      '<p style="margin: 0; font-size: 16px; line-height: 26px; color: ' + T.soft + '"><strong style="color: ' + T.cream + '">What tends to erode it.</strong> ' + cr.erodes + "</p></div></div></section>" +
-      '<section aria-label="Questions to take to your team" style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid ' + T.sand + '; padding-top: 36px"><div style="margin-bottom: 8px">' + D.sectionTitle("05", "Questions to take", "to your team") + "</div>" +
-      cr.qs.map(function (t, i) { return '<div style="display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 10px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid ' + T.sand + '"><span style="font-size: 13px; font-weight: 600; color: ' + T.goldText + '">' + (i + 1) + '</span><span style="font-family: ' + CORM + '; font-style: italic; font-weight: 500; font-size: 23px; line-height: 31px; color: ' + T.ink + '">' + t + "</span></div>"; }).join("") + "</section>" +
-      '<div class="dn-keep-end" style="display: flex; flex-direction: column; gap: 40px">' +
-      '<section aria-label="Your next moves" style="display: flex; flex-direction: column; gap: 20px; border-top: 1px solid ' + T.sand + '; padding-top: 36px">' + D.sectionTitle("06", "What your team", "can do next") +
+      key("background: " + T.teal, "20–25 Solid stone") + key("background: " + T.sand + "; border: 1px solid " + T.sandLine, "15–19 Holding") + key("border: 1.5px dashed " + T.dash, "14 and under: A crack") + "</div></div></div>" +
+      '<p style="' + RS.small + '">Layer 01, Grounded Leaders, is assessed person by person in the Leader Assessment. This one covers the team.</p>' +
+      '<div class="dn-keep" style="background: ' + T.teal + '; border-radius: 10px; padding: 20px 24px; display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 16px; align-items: center"><span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 999px; border: 1.5px dashed ' + T.gold + '; color: ' + T.gold + '; font-weight: 600; display: flex; align-items: center; justify-content: center">?</span>' +
+      '<p style="margin: 0; font-size: 15px; line-height: 24px; color: ' + T.cream + '"><strong style="color: ' + T.gold + '">This is one view of your team: yours.</strong> When we run the assessment with your whole team, everyone’s answers sit side by side - so you see where you agree and where you split. More on that at the end of this report.</p></div></section>';
+    var s02 = '<section class="dn-newpage" aria-label="What we notice" style="' + RS.section + '">' + D.sectionTitle(num(), "What we", "notice") +
+      '<p style="' + RS.body + '">Your scores make the most sense read together. Here’s what stands out across your team’s stone.</p>' +
+      items.map(function (it, i) { return '<div class="dn-keep" style="display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 12px; padding: 12px 0; border-bottom: 1px solid ' + T.sand + '"><span style="font-family: ' + CORM + '; font-size: 26px; line-height: 28px; color: ' + T.goldItalic + '">' + (i + 1) + '</span><div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-family: ' + CORM + '; font-size: 20px; line-height: 27px; font-weight: 600; color: ' + T.teal + '">' + it.h + '</h3><p style="margin: 0; font-size: 15px; line-height: 24px; color: ' + T.ink + '">' + it.t + "</p></div></div>"; }).join("") +
+      (putTogether ? '<div class="dn-keep" style="' + RS.cardSand + '"><span style="' + L + '; font-size: 10px">Put together</span><p style="margin: 0; font-family: ' + CORM + '; font-size: 19px; line-height: 28px; color: ' + T.ink + '">' + putTogether + "</p></div>" : "") + "</section>";
+    var s03 = '<section aria-label="Your highest and lowest statements" style="' + RS.section + '">' + D.sectionTitle(num(), "Your highest &amp;", "lowest statements") +
+      '<p style="' + RS.body + '">Out of all 30 statements, these are the ones that stood out most.</p>' +
+      '<div style="display: flex; flex-wrap: wrap; gap: 20px"><div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 10px"><span style="' + L + '; color: ' + T.teal + '">Your highest</span>' + R.topQs.map(function (q) { return qcard(q, false); }).join("") + "</div>" +
+      '<div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 10px"><span style="' + L + '">Your lowest</span>' + R.lowQs.map(function (q) { return qcard(q, true); }).join("") + "</div></div></section>";
+    var s04 = '<section class="dn-newpage" aria-label="Your strongest layer" style="' + RS.section + '">' + D.sectionTitle(num(), "Your strongest layer ·", sg.name + " " + sg.sum + " / 25") +
+      '<p style="' + RS.lead + '">' + sg.meaning + '</p><div class="dn-keep" style="' + RS.cardTeal + '"><span style="' + LD + '">Build on it</span><p style="margin: 0; font-size: 15px; line-height: 24px; color: ' + T.cream + '">' + sg.build + "</p></div></section>";
+    var s05 = '<section aria-label="Where to start" style="' + RS.section + '">' + D.sectionTitle(num(), "Where to start ·", cr.name + " " + cr.sum + " / 25") +
+      '<div class="dn-keep" style="background: ' + T.teal + '; border-radius: 10px; padding: 26px 30px; display: flex; flex-direction: column; gap: 12px">' +
+      '<p style="margin: 0; font-size: 15.5px; line-height: 25px; color: ' + T.cream + '">' + R.buildIntro + " " + cr.low + "</p>" +
+      '<p style="margin: 0; font-size: 15.5px; line-height: 25px; color: ' + T.soft + '"><strong style="color: ' + T.cream + '">Why it matters.</strong> ' + cr.cost + "</p>" +
+      '<p style="margin: 0; font-size: 15.5px; line-height: 25px; color: ' + T.soft + '"><strong style="color: ' + T.cream + '">What tends to erode it.</strong> ' + cr.erodes + "</p></div></section>";
+    var s06 = '<section class="dn-newpage" aria-label="Questions to sit with" style="' + RS.section + '">' + D.sectionTitle(num(), "Questions to", "sit with") +
+      '<p style="' + RS.body + '">One question for each layer, from the foundation up. Take the one that stings a little to your team - that’s usually the right one.</p><div>' +
+      LAYERS.map(function (l, i) { return '<div class="dn-keep dn-sit" style="display: grid; grid-template-columns: 160px minmax(0, 1fr); column-gap: 16px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid ' + T.sand + '"><span style="' + L + '; font-size: 10px">' + l.name + '</span><span style="font-family: ' + CORM + '; font-style: italic; font-size: 18px; line-height: 26px; color: ' + T.ink + '">' + TG[i].qs[0] + "</span></div>"; }).join("") + "</div></section>";
+    var mon = MONTHS[retake.getMonth()].slice(0, 3).toUpperCase();
+    var retakeBox = '<div class="dn-keep" style="' + RS.cardSand + '; display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 16px; align-items: center">' +
+      '<div aria-hidden="true" style="width: 48px; border-radius: 6px; overflow: hidden; text-align: center; background: ' + T.card + '; border: 1px solid ' + T.sandLine + '"><div style="background: ' + T.teal + '; color: ' + T.gold + '; font-size: 10px; font-weight: 600; letter-spacing: 0.12em; padding: 3px 0">' + mon + '</div><div style="font-family: ' + CORM + '; font-size: 22px; line-height: 30px; font-weight: 600; color: ' + T.teal + '">' + retake.getDate() + "</div></div>" +
+      '<p style="margin: 0; font-size: 15px; line-height: 23px; color: ' + T.ink + '"><strong style="color: ' + T.teal + '">Retake the Team Assessment on ' + fmtDate(retake) + ".</strong> That’s 90 days from today - long enough to see what’s moved, and short enough to remember what you agreed to try.</p></div>";
+    var s07 = '<section aria-label="Your next moves" style="display: flex; flex-direction: column; gap: 20px; border-top: 1px solid ' + T.sand + '; padding-top: 36px">' + D.sectionTitle(num(), "What your team", "can do next") +
       D.step(1, "Start with " + cr.name, [cr.move1, cr.move2]) +
       D.step(2, "Talk about it together", ["Share this report with your team and give one meeting to the questions above. Agree on one change you’ll make together, and who will keep it on the agenda."]) +
-      D.step(3, "See the whole team’s view", ["This report shows one view: yours. Running it with the whole team shows where you agree, where you split and how the leader’s view compares."]) + "</section>" +
-      D.coquinaBlocks(BLOCKS, R.scores) + "</div>" +
-      D.finale();
+      D.step(3, "Use your strength", [sg.build]) + retakeBox + "</section>";
+    var box = function (label, title, text, dashed) { return '<div style="flex: 1 1 220px; border: 1.5px ' + (dashed ? "dashed " + T.gold : "solid rgba(246,239,223,0.35)") + '; border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><span style="' + LD + '; font-size: 10px">' + label + '</span><span style="font-family: ' + CORM + '; font-size: 20px; line-height: 26px; color: ' + T.cream + '">' + title + '</span><span style="font-size: 13px; line-height: 19px; color: ' + T.soft + '">' + text + "</span></div>"; };
+    var other = '<section class="dn-keep dn-newpage" aria-label="The other half of your picture" style="background: ' + T.teal + '; border-radius: 10px; padding: 30px 32px; display: flex; flex-direction: column; gap: 16px">' +
+      '<span style="' + LD + '; font-size: 10px">Get the full picture</span>' +
+      '<h2 style="margin: 0; font-family: ' + CORM + '; font-size: 32px; line-height: 38px; font-weight: 500; color: ' + T.cream + '">The other half of <em style="font-style: italic; color: ' + T.gold + '">your picture</em></h2>' +
+      '<div style="display: flex; flex-wrap: wrap; gap: 12px">' + box("What you see", "This report", "How you see your team, layer by layer.", false) + box("What your team sees", "? Not yet known", "How everyone else on the team sees it.", true) + "</div>" +
+      '<p style="margin: 0; font-size: 15px; line-height: 24px; color: ' + T.cream + '">This report shows how you see your team. Everyone else on the team sees it from where they sit - and the most useful insights usually sit in the gaps between those views. Those gaps are hard to see on your own.</p>' +
+      '<p style="margin: 0; font-size: 15px; line-height: 24px; color: ' + T.cream + '">That’s why we run it with your whole team in a dedicated session together. Everyone takes the assessment, and your Team Report then shows the whole team’s view, layer by layer - where you agree, where you split and the one gap most worth closing. We walk through it with you, so the conversations that follow are honest and useful.</p>' +
+      '<p style="margin: 0; border-left: 2px solid ' + T.gold + '; padding-left: 14px; font-family: ' + CORM + '; font-style: italic; font-size: 19px; line-height: 28px; color: ' + T.gold + '">You scored ' + cr.name + " lowest (" + cr.sum + " / 25). Would the rest of your team say the same?</p>" +
+      '<p style="margin: 0; font-size: 15px; line-height: 24px; color: ' + T.cream + '">We’d love to walk through your report with you and talk about what running it with your whole team could look like.</p>' +
+      '<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px"><a href="index.html#connect" target="_blank" rel="noopener" style="background: ' + T.gold + "; color: " + T.harbor + '; text-decoration: none; font-size: 16px; font-weight: 600; padding: 14px 26px; border-radius: 999px">Start with a conversation</a>' +
+      '<span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 13px; color: ' + T.soft + '"><span>info@coquinaleadership.com</span><span>coquinaleadership.com</span></span></div></section>';
+    var coaching = '<section class="dn-keep" aria-label="Interested in coaching" style="background: #FFFFFF; border: 1px solid ' + T.sandLine + '; border-radius: 10px; padding: 26px 30px; display: flex; flex-direction: column; gap: 10px">' +
+      '<h2 style="margin: 0; font-family: ' + CORM + '; font-size: 28px; line-height: 34px; font-weight: 500; color: ' + T.teal + '">Interested in <em style="font-style: italic; color: ' + T.goldItalic + '">coaching?</em></h2>' +
+      '<p style="margin: 0; font-family: ' + CORM + '; font-size: 18px; line-height: 28px; color: ' + T.ink + '">If you’re looking for help with your leadership team, culture, business growth or operations, we’d love to talk it through with you and see how we can help. Just use the “Start with a conversation” button above.</p></section>';
+    var inner = D.note("A copy of your report is on its way to <strong>" + esc(st.email) + "</strong>.") + s01 + s02 + s03 + s04 + s05 + s06 + s07 + other + coaching +
+      D.finale('<p style="margin: 0; font-size: 13px; line-height: 19px; color: ' + T.muted + '"><strong>Confidential.</strong> Your results are shared only with Coquina Leadership, and never beyond us.</p>');
     return D.reportWrap(head, inner);
   }
 

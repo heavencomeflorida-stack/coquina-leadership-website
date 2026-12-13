@@ -2,7 +2,7 @@
 // Talks to the Google Sheet web app set in js/config.js (SHEET_ENDPOINT).
 (function () {
   var LAYERS = [
-    { name: "Grounded Leaders", tag: "The bedrock", qs: [
+    { name: "Grounded Leaders", tag: "The foundation", qs: [
       "Leads from security, without needing the spotlight or the last word.",
       "Gives the team the credit for its achievements.",
       "Doesn’t compete with peers for position or recognition.",

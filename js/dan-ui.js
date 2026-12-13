@@ -94,12 +94,12 @@ window.DAN = (function () {
   var T = { cream: "#F6EFDF", card: "#FFFFFF", sand: "#DFCDAA", sandLine: "#C9B086", sandLight: "#EADBBC",
     band1: "#F0E2CF", band2: "#E2D4B5", band3: "#D6E3E0", gold: "#D4AE6A", goldText: "#8A6B34", goldItalic: "#A0793D",
     dash: "#B8955A", teal: "#0E4A52", harbor: "#0A3A40", ink: "#1F2A2C", muted: "#56656A", soft: "#C9D6D3" };
-  var CORM = "'Cormorant Garamond', Garamond, Georgia, serif";
+  var CORM = "Lora, Georgia, serif";
   var LBL = "font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: " + T.goldText;
   var LBL_D = "font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: " + T.gold;
   var R = {
     body: "margin: 0; font-size: 16px; line-height: 26px; color: " + T.ink,
-    lead: "margin: 0; font-family: " + CORM + "; font-size: 23px; line-height: 33px; font-weight: 500; color: " + T.ink,
+    lead: "margin: 0; font-family: " + CORM + "; font-size: 19px; line-height: 30px; font-weight: 400; color: " + T.ink,
     small: "margin: 0; font-size: 13px; line-height: 20px; color: " + T.muted,
     section: "display: flex; flex-direction: column; gap: 16px; border-top: 1px solid " + T.sand + "; padding-top: 36px",
     card: "background: " + T.card + "; border: 1px solid " + T.sand + "; border-radius: 8px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px",
@@ -116,7 +116,7 @@ window.DAN = (function () {
   function reportHead(o) {
     return '<div class="dn-band" style="background: ' + T.teal + '; border-top: 1px solid rgba(212,174,106,0.28)"><div style="max-width: 960px; margin: 0 auto; padding: 40px 32px 34px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">' +
       '<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px"><span style="' + LBL_D + '">' + o.left + '</span><span style="' + LBL_D + '; color: ' + T.soft + '">' + o.right + "</span></div>" +
-      '<h1 style="margin: 0; font-family: ' + CORM + '; font-size: 60px; line-height: 64px; font-weight: 600; color: ' + T.cream + '">' + o.title + ' <em style="font-style: italic; font-weight: 600; color: ' + T.gold + '">Report</em></h1>' +
+      '<h1 style="margin: 0; font-family: ' + CORM + '; font-size: 50px; line-height: 58px; font-weight: 400; color: ' + T.cream + '">' + o.title + ' <em style="font-style: italic; font-weight: 400; color: ' + T.gold + '">Report</em></h1>' +
       '<div style="display: flex; flex-wrap: wrap; gap: 14px 56px; border-top: 1px solid rgba(212,174,106,0.3); padding-top: 16px">' +
       o.meta.map(function (m) { return '<div style="display: flex; flex-direction: column; gap: 4px"><span style="' + LBL_D + '; font-size: 10px">' + m[0] + '</span><span style="font-size: 16px; color: ' + T.cream + '">' + esc(m[1]) + "</span></div>"; }).join("") + "</div>" + (o.extra || "") + "</div></div>";
   }
@@ -132,12 +132,12 @@ window.DAN = (function () {
   }
 
   function sectionTitle(n, plain, em) {
-    return '<h2 style="margin: 0; font-family: ' + CORM + '; font-size: 36px; line-height: 42px; font-weight: 600; color: ' + T.teal + '"><span style="font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: ' + T.goldText + '; margin-right: 12px; vertical-align: 0.35em">' + n + "</span>" + plain + (em ? ' <em style="font-style: italic; color: ' + T.goldItalic + '">' + em + "</em>" : "") + "</h2>";
+    return '<h2 style="margin: 0; font-family: ' + CORM + '; font-size: 29px; line-height: 36px; font-weight: 500; color: ' + T.teal + '"><span style="font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: ' + T.goldText + '; margin-right: 12px; vertical-align: 0.35em">' + n + "</span>" + plain + (em ? ' <em style="font-style: italic; color: ' + T.goldItalic + '">' + em + "</em>" : "") + "</h2>";
   }
 
   function step(n, title, paras, extra) {
-    return '<div class="dn-keep" style="display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px"><span style="font-family: ' + CORM + '; font-style: italic; font-weight: 600; font-size: 38px; line-height: 36px; color: ' + T.goldItalic + '">' + n + "</span>" +
-      '<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: ' + CORM + '; font-size: 27px; line-height: 32px; font-weight: 600; color: ' + T.teal + '">' + title + "</h3>" +
+    return '<div class="dn-keep" style="display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px"><span style="font-family: ' + CORM + '; font-weight: 400; font-size: 30px; line-height: 32px; color: ' + T.goldItalic + '">' + n + "</span>" +
+      '<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: ' + CORM + '; font-size: 21px; line-height: 28px; font-weight: 500; color: ' + T.teal + '">' + title + "</h3>" +
       paras.map(function (p) { return '<p style="' + R.body + '">' + p + "</p>"; }).join("") + (extra || "") + "</div></div>";
   }
 

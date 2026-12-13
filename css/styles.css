@@ -411,12 +411,12 @@ table.grid .qn { display: inline-block; width: 26px; font-size: 12px; font-weigh
 /* ---------- Report brand (Coquina sample reports) ---------- */
 .dn-body.dn-on-report { background: #F6EFDF; }
 .dn-report .guide-box { border-radius: 10px; }
-.dn-report .guide-box h2 { font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 36px; line-height: 42px; }
-.dn-report .g-close { font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-style: italic; font-weight: 600; font-size: 22px; line-height: 30px; color: #D4AE6A; }
+.dn-report .guide-box h2 { font-family: Lora, Georgia, serif; font-weight: 600; font-size: 36px; line-height: 42px; }
+.dn-report .g-close { font-family: Lora, Georgia, serif; font-style: italic; font-weight: 600; font-size: 22px; line-height: 30px; color: #D4AE6A; }
 .dn-report .guide-box .btn-teal { border-radius: 6px; }
 .dn-report .callout.team-callout { background: #FBF6EA; border: 1.5px solid #C9B086; border-radius: 10px; }
 .dn-report .callout.team-callout .tag { color: #8A6B34; letter-spacing: 0.2em; }
-.dn-report .callout.team-callout .big { font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 30px; line-height: 36px; }
+.dn-report .callout.team-callout .big { font-family: Lora, Georgia, serif; font-weight: 600; font-size: 30px; line-height: 36px; }
 @media (max-width: 720px) {
   .dn-report .dn-band h1 { font-size: 46px !important; line-height: 50px !important; }
   .dn-app .dn-scale-row, .dn-app .dn-bar-head { display: none !important; }
@@ -490,4 +490,16 @@ table.grid .qn { display: inline-block; width: 26px; font-size: 12px; font-weigh
   .dn-report textarea { display: none !important; }
   .dn-report .dn-print-only { display: block; }
   .dn-report .dn-commit-print { min-height: 80px; padding: 12px 14px; border: 1px solid #C9B086; border-radius: 6px; background: #FFFFFF; font-size: 14px; line-height: 21px; color: #1F2A2C; white-space: pre-wrap; overflow-wrap: anywhere; }
+}
+/* Leader Report v2 */
+.dn-report p { text-wrap: pretty; }
+@media (max-width: 720px) { .dn-app .dn-teamcol { display: none !important; } .dn-app .dn-sit { grid-template-columns: 1fr !important; row-gap: 4px; } }
+@media print {
+  .dn-report .dn-newpage { break-before: page; page-break-before: always; }
+  .dn-report .dn-newpage { border-top: none !important; padding-top: 0 !important; }
+}
+@media print {
+  .dn-report { zoom: 0.84; }
+  .dn-report main.report > section[aria-label="Your stone at a glance"] { break-inside: auto; page-break-inside: auto; }
+  .dn-report h2::after { height: 110px; margin-bottom: -110px; }
 }
