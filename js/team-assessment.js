@@ -208,7 +208,7 @@
     }).join("") + '<div style="' + base + 'min-height: 48px; width: 100%; background: ' + T.sandLight + '; border: 1.5px solid ' + T.sandLight + '"><span style="' + nameS + T.muted + '">Grounded Leaders</span><span style="font-size: 12px; line-height: 16px; color: ' + T.muted + '">In the Leader Assessment</span></div>';
     var kv = function (label, html) { return '<div style="display: flex; flex-direction: column; gap: 5px"><span style="' + L + '">' + label + '</span><p style="margin: 0; font-size: 15.5px; line-height: 24px; color: ' + T.ink + '">' + html + "</p></div>"; };
     var qcard = function (q, low) {
-      return '<div style="background: ' + (low ? "transparent" : T.card) + "; border: " + (low ? "1.5px dashed " + T.dash : "1px solid " + T.sand) + '; border-radius: 6px; padding: 14px 18px; display: grid; grid-template-columns: minmax(0, 1fr) 48px; column-gap: 12px; align-items: center">' +
+      return '<div style="background: ' + T.card + "; border: " + (low ? "1.5px dashed " + T.dash : "1px solid " + T.sand) + '; border-radius: 6px; padding: 14px 18px; display: grid; grid-template-columns: minmax(0, 1fr) 48px; column-gap: 12px; align-items: center">' +
         '<div style="display: flex; flex-direction: column; gap: 4px"><span style="' + L + '; font-size: 10px">Q' + q.n + " · " + q.layer + '</span><span style="font-size: 15px; line-height: 22px; color: ' + T.ink + '">' + q.text + "</span></div>" +
         '<span style="font-family: Inter, sans-serif; font-weight: 600; font-size: 24px; color: ' + (low ? T.goldText : T.teal) + '; text-align: right">' + q.v + "</span></div>";
     };

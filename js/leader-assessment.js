@@ -278,6 +278,7 @@
       D.step(4, "Make one 90-day commitment", ["Before you write it, sit with two questions. Which statement was hardest to score honestly? And where does " + WEEK[R.gB.li] + " show up in your week?"],
         '<label for="commit" style="' + L + '; padding-top: 6px">My 90-day commitment</label>' +
         '<textarea id="commit" data-commit="1" rows="3" style="font: inherit; font-size: 16px; padding: 14px 16px; border-radius: 6px; border: 1px solid ' + T.sandLine + '; background: ' + T.card + '; color: ' + T.ink + '; box-sizing: border-box; width: 100%; resize: vertical">' + esc(st.commit) + "</textarea>" +
+        '<div class="dn-print-only dn-commit-print">' + esc(st.commit) + "</div>" +
         '<p style="margin: 0; font-size: 14px; line-height: 22px; font-style: italic; color: ' + T.muted + '">Make it small enough to keep and specific enough to notice, then tell one person you’ve made it.</p>') + "</section>" +
       (R.wordsOut.length ? '<section aria-label="In your own words" style="' + RS.card + '; gap: 12px; padding: 24px 28px"><span style="' + L + '">In your own words</span>' +
         R.wordsOut.map(function (w) { return '<p style="margin: 0; font-size: 15px; line-height: 23px; color: ' + T.ink + '"><strong style="font-weight: 600; color: ' + T.teal + '">' + w.q + "</strong> " + esc(w.a) + "</p>"; }).join("") + "</section>" : "") +
@@ -299,7 +300,7 @@
     if (id === "f-role") st.role = t.value;
     if (id === "f-email") { st.email = t.value; var b = app.querySelector('[data-act="start"]'); if (b) b.disabled = !/.+@.+\..+/.test(st.email); }
     if (t.dataset.word) st.words[t.dataset.word] = t.value;
-    if (t.dataset.commit) st.commit = t.value;
+    if (t.dataset.commit) { st.commit = t.value; var cp = app.querySelector(".dn-commit-print"); if (cp) cp.textContent = t.value; }
   });
   app.addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b || b.disabled) return;

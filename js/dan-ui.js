@@ -91,7 +91,7 @@ window.DAN = (function () {
   }
 
   // ---- Report brand (from the Coquina sample reports) ----
-  var T = { cream: "#F6EFDF", card: "#FBF6EA", sand: "#DFCDAA", sandLine: "#C9B086", sandLight: "#EADBBC",
+  var T = { cream: "#F6EFDF", card: "#FFFFFF", sand: "#DFCDAA", sandLine: "#C9B086", sandLight: "#EADBBC",
     band1: "#F0E2CF", band2: "#E2D4B5", band3: "#D6E3E0", gold: "#D4AE6A", goldText: "#8A6B34", goldItalic: "#A0793D",
     dash: "#B8955A", teal: "#0E4A52", harbor: "#0A3A40", ink: "#1F2A2C", muted: "#56656A", soft: "#C9D6D3" };
   var CORM = "'Cormorant Garamond', Garamond, Georgia, serif";
@@ -104,7 +104,7 @@ window.DAN = (function () {
     section: "display: flex; flex-direction: column; gap: 16px; border-top: 1px solid " + T.sand + "; padding-top: 36px",
     card: "background: " + T.card + "; border: 1px solid " + T.sand + "; border-radius: 8px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px",
     cardTeal: "background: " + T.teal + "; border-radius: 8px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px",
-    cardDash: "background: transparent; border: 1.5px dashed " + T.dash + "; border-radius: 8px; padding: 21px 23px; display: flex; flex-direction: column; gap: 8px",
+    cardDash: "background: #FFFFFF; border: 1.5px dashed " + T.dash + "; border-radius: 8px; padding: 21px 23px; display: flex; flex-direction: column; gap: 8px",
     cardSand: "background: " + T.sandLight + "; border: 1px solid " + T.sandLine + "; border-radius: 8px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px"
   };
 
