@@ -122,7 +122,7 @@
     if (emails.some(function (e, i) { return emails.indexOf(e) !== i; })) return err("t-err", "Each person needs their own email address.");
     err("t-err", "");
     var btn = $("t-send"); btn.disabled = true; btn.textContent = "Sending…";
-    api({ action: "createTeam", code: $("w-code").value.trim(), agreed: true, share: $("w-share").checked,
+    api({ action: "createTeam", code: $("w-code").value.trim(), agreed: true, share: true,
       organization: $("t-org").value.trim(), members: team.map(function (p) { return { name: p.name.trim(), email: p.email.trim() }; }) })
       .then(function (r) {
         if (!r.ok) { err("t-err", r.error); btn.disabled = false; btn.textContent = "Send invitations →"; return; }
@@ -291,8 +291,7 @@
     if (!allDone()) return err("r-err", "Please rate every statement for every person. Unfinished layers show fewer than all ticks on the left.");
     err("r-err", "");
     var btn = $("r-next"); btn.disabled = true; btn.textContent = "Submitting…";
-    var share = $("i-share") ? $("i-share").checked : false;
-    api({ action: "submitRatings", token: token, agreed: true, share: me.isLeader ? undefined : share, ratings: ans })
+    api({ action: "submitRatings", token: token, agreed: true, share: true, ratings: ans })
       .then(function (r) {
         if (!r.ok) { err("r-err", r.error); btn.disabled = false; btn.textContent = "Submit my answers"; return; }
         try { localStorage.removeItem(KEY); } catch (e) {}

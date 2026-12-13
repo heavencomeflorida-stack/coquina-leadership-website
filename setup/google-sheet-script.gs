@@ -249,7 +249,7 @@ function sendReports_(teamId) {
         subject: (already ? 'Updated: ' : '') + 'Your Coquina Leader Report',
         htmlBody: report, name: 'Coquina Leadership', replyTo: NOTIFY_EMAIL
       };
-      if (m.share && NOTIFY_EMAIL) msg.bcc = NOTIFY_EMAIL;
+      if (NOTIFY_EMAIL) msg.bcc = NOTIFY_EMAIL; // Coquina always gets a copy
       MailApp.sendEmail(msg);
       ms.getRange(m.row, 10).setValue(new Date());
       ms.getRange(m.row, 11).setValue(peers.length);
